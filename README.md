@@ -1,7 +1,6 @@
 # gjonpjer.github.io
 
-Personal portfolio site of Gjonpjer Kola — Computer Science & Engineering at the
-University of Michigan.
+My personal portfolio website
 
 Static [Astro](https://astro.build) site. No UI framework, no CSS framework, and no
 client-side JavaScript. Deployed to GitHub Pages by
