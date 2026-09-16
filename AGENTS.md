@@ -96,15 +96,19 @@ undo them:
   rivers the hyphenation was added to prevent. `text-wrap: balance` on headings is
   fine and is already applied.
 
-**What gets justified.** Long-form reading text only: `.prose` bodies, resume and
-experience bullet points, coursework and skills lines. Short UI text stays
-ragged-right — card blurbs, `.lede`, captions, nav, footer, and the wayfinding
-descriptions. At two or three lines there are too few words for justification to do
-anything but open gaps.
+**What gets justified.** Long-form reading text only: `.prose` bodies, and
+experience bullet points if a role still uses them. Short body copy uses `.copy`
+and stays ragged-right — role summaries, card blurbs, `.lede`, captions, nav,
+footer, and one-line notes. At two or three lines there are too few words for
+justification to do anything but open gaps.
 
-**Vertical rhythm.** `--section-gap` (3.5rem) is the single value for the space
-between major sections. It is used by `section + section`, `.resume-section`, `.ornament-divider`, and the footer. Use the token rather than a
-raw `--space-*` value so pages cannot drift apart.
+**Vertical rhythm.** Two tokens, both defined in `global.css`:
+
+- `--section-gap` (3.5rem) for the space between major sections. Used by
+  `section + section`, `.ornament-divider`, and the footer.
+- `--copy-gap` (1rem, the Home intro paragraph gap) for consecutive body
+  paragraphs. `.prose > p` and `.entry .copy` both use it. Do not invent a
+  page-local paragraph margin.
 
 An `.ornament-divider` already supplies separation, so `global.css` zeroes the top
 margin of whatever follows one. Without that reset the divider's bottom margin
@@ -123,11 +127,15 @@ Existing shared pieces, all defined once:
 - `.section-title` — a section heading with a trailing hairline. **One of only two
   heading treatments**, used for every major section including the resume's.
 - `.label-heading` — microtype uppercase label over a list. The other of the two.
-- `.entry` / `.entry-head` / `.entry-meta` / `.points` / `.degrees` / `.skills` —
-  the resume and experience entry vocabulary.
+- `.entry` / `.entry-head` / `.entry-meta` / `.copy` / `.points` / `.degrees` /
+  `.skills` — the experience entry vocabulary. `.copy` is short body text that
+  must match Home paragraph type without picking up `.prose` justification.
 - `.link-quiet` — a link that reads as plain text until hovered, for headings that
   are also links.
 - `.card` / `.card-more` — the project card.
+- `.with-figure` — body copy plus a 14rem plate, used on Home and About. How
+  the image fills that track is page-specific: Home stretches and crops to the
+  prose height; About keeps the photo's own ratio and has no caption.
 
 Do not introduce a third heading treatment. If a section needs a different emphasis,
 adjust one of the two rather than adding a variant.
@@ -226,10 +234,10 @@ write-ups close by saying the source is not public without explaining why.
 
 ## Content sourcing rules
 
-- The resume page reproduces the owner's actual resume **verbatim, including the phone
-  number**, at his explicit instruction. The phone lives on one line in
-  [`src/data/site.ts`](src/data/site.ts) as `contact.phone` and is rendered only on
-  `/resume/` — never in the global footer. Removing it later is a one-line change.
+- The resume page is the PDF embed and download only. Native HTML of the resume
+  (contact, education, skills, roles, projects) was removed at the owner's
+  request. `contact.phone` still lives in [`src/data/site.ts`](src/data/site.ts)
+  but is unused. Do not rebuild a native resume onto `/resume/` without asking.
 - Do not invent biographical details. The personal-interests section of `/about/` is
   written at the category level on purpose, because the owner supplied categories and
   not specifics. There is a `TODO` comment in
@@ -254,7 +262,9 @@ user site serves from the domain root. If this ever moves to a project repositor
 Keep these true. They are what the site is graded on.
 
 - [x] An about page covering professional interests, plus some personal ones
-- [x] A CV/resume built natively in the site rather than only a PDF
+- [ ] A CV/resume built natively in the site rather than only a PDF — `/resume/`
+      is now the PDF embed and download only, by owner request. The native HTML
+      was deleted; do not restore it without asking.
 - [~] Every page reachable from every other page in one click — true for all five
       top-level pages. Individual project write-ups are nested under Projects and take
       two clicks from About or Experience. Deliberate; see [Navigation](#navigation).

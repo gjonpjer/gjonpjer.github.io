@@ -27,7 +27,7 @@ const featured = projects.filter((project) => project.data.featured);
 		</p>
 	</section>
 
-	<section class="intro">
+	<section class="intro with-figure">
 		<div class="prose">
 			<p>
 				I am a senior just finishing a BSE in Computer Science and continuing
@@ -132,19 +132,8 @@ const featured = projects.filter((project) => project.data.featured);
 		margin-block-start: var(--space-4);
 	}
 
-	/* Prose keeps its 36rem measure and the figure gets a fixed track, so the
-	   image width is definite rather than resolved from intrinsic size. The grid
-	   is centred rather than stretched to keep the pair optically balanced.
-	   36rem + 2rem + 14rem fits inside the 60rem page with room to spare. */
 	.intro {
-		--figure-width: 14rem;
 		margin-block-start: var(--space-6);
-		display: grid;
-		grid-template-columns: minmax(0, var(--measure)) var(--figure-width);
-		/* Text hangs on the page's left edge and the plate on its right, so the
-		   intro lines up with the masthead, the section rules, and the cards. */
-		justify-content: space-between;
-		gap: var(--space-6);
 	}
 
 	/* The source image is a tall 451x800 crop, far taller than two paragraphs of
@@ -153,9 +142,6 @@ const featured = projects.filter((project) => project.data.featured);
 	   The row is sized by the prose, because the absolutely positioned image
 	   contributes no intrinsic height of its own. */
 	.intro-figure {
-		margin: 0;
-		width: 100%;
-		max-width: var(--figure-width);
 		display: flex;
 		flex-direction: column;
 	}
@@ -185,14 +171,6 @@ const featured = projects.filter((project) => project.data.featured);
 		font-size: 0.78rem;
 		line-height: 1.4;
 		color: var(--ink-muted);
-	}
-
-	/* Below this the two columns no longer fit side by side. */
-	@media (max-width: 52rem) {
-		.intro {
-			grid-template-columns: minmax(0, var(--measure));
-			justify-content: start;
-		}
 	}
 
 	.more-link {

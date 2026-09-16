@@ -28,7 +28,7 @@ const roles: Role[] = [
 		title: 'Software Engineer Intern — Engine Simulation Design',
 		period: 'June 2026 – Aug. 2026',
 		summary:
-			'Had another project to work on because I was moving too fast. Worked on an engine simulator for commercial firmware. Got to experience working on low-level C drivers and got my hands dirty with concurrency.',
+			'Had another project to work on in the same summer because I was moving too fast. Worked on an engine simulator for commercial firmware. Got to experience working on low-level C drivers and got my hands dirty with concurrency.',
 	},
 	{
 		org: 'Williams International',
@@ -83,41 +83,6 @@ const skills = [
 
 	<section>
 		<div class="section-title">
-			<h2>Roles</h2>
-		</div>
-
-		<ol class="entry-list">
-			{
-				roles.map((role) => (
-					<li>
-						<article class="entry">
-							<div class="entry-head">
-								<h3>{role.title}</h3>
-								<span class="entry-meta">{role.period}</span>
-							</div>
-							<p class="entry-org">{role.org}</p>
-							{role.summary && <p class="justified role-summary">{role.summary}</p>}
-							{role.points && (
-								<ul class="points">
-									{role.points.map((point) => (
-										<li class="justified">{point}</li>
-									))}
-								</ul>
-							)}
-							{role.related && (
-								<p class="related">
-									<a href={role.related.href}>{role.related.label}</a>
-								</p>
-							)}
-						</article>
-					</li>
-				))
-			}
-		</ol>
-	</section>
-
-	<section>
-		<div class="section-title">
 			<h2>Education</h2>
 		</div>
 		<article class="entry">
@@ -135,6 +100,41 @@ const skills = [
 				</li>
 			</ul>
 		</article>
+	</section>
+
+	<section>
+		<div class="section-title">
+			<h2>Roles</h2>
+		</div>
+
+		<ol class="entry-list">
+			{
+				roles.map((role) => (
+					<li>
+						<article class="entry">
+							<div class="entry-head">
+								<h3>{role.title}</h3>
+								<span class="entry-meta">{role.period}</span>
+							</div>
+							<p class="entry-org">{role.org}</p>
+							{role.summary && <p class="copy">{role.summary}</p>}
+							{role.points && (
+								<ul class="points">
+									{role.points.map((point) => (
+										<li class="justified">{point}</li>
+									))}
+								</ul>
+							)}
+							{role.related && (
+								<p class="related">
+									<a href={role.related.href}>{role.related.label}</a>
+								</p>
+							)}
+						</article>
+					</li>
+				))
+			}
+		</ol>
 	</section>
 
 	<section>
@@ -164,17 +164,6 @@ const skills = [
 </Base>
 
 <style>
-	.entry-list {
-		list-style: none;
-		padding: 0;
-	}
-
-	/* Matches the top margin `.points` gets, so prose and bullet roles sit on the
-	   same rhythm. */
-	.role-summary {
-		margin-block-start: var(--space-2);
-	}
-
 	/* Tag rows need no measure cap, unlike the prose definition lists. */
 	.skills dd {
 		max-width: none;

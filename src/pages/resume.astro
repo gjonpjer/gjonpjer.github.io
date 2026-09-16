@@ -1,219 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, contact } from '../data/site';
-
-const experience = [
-	{
-		org: 'University of Michigan',
-		title: 'Instructional Assistant — EECS 491: Distributed Systems',
-		period: 'Aug. 2026 – Present',
-		points: [
-			'Led weekly discussions and facilitated office hours, supporting over 240 students with distributed systems concepts',
-			'Taught replicated state machines, primary-backup replication, consistency models, sharding, and scalability',
-		],
-	},
-	{
-		org: 'Williams International',
-		title: 'Software Engineer Intern — Engine Simulation Design',
-		period: 'June 2026 – Aug. 2026',
-		points: [
-			"Increased Linux-based simulation thread pool library's throughput by 5x to meet 50 Hz simulation cycle deadlines",
-			'Split C driver stacks into HAL, middleware, and app layers, reducing coupling, and cutting simulation latency by 65%',
-			'Standardized simulator-driver APIs for reuse across engine models, eliminating 6 months of custom integration work',
-		],
-	},
-	{
-		org: 'Williams International',
-		title: 'Software Engineer Intern — Commercial Firmware',
-		period: 'May 2026 – June 2026',
-		points: [
-			'Built a config-driven Python parser for processing thousands of memory dumps weekly across 10+ firmware versions',
-			'Automated memory-dump diagnostics for 50+ engineers, reducing analysis time from 2 days to 10 minutes',
-			'Developed an LLM-assisted pipeline to convert firmware memory-layout spreadsheets into JSON configurations, enabling support for new firmware versions without code changes',
-		],
-	},
-	{
-		org: 'Williams International',
-		title: 'Software Engineer Intern — Power Generation Systems',
-		period: 'May 2025 – Aug. 2025',
-		points: [
-			'Created a Dockerized Python SIL testing framework for targeted local testing and scheduled full system validation',
-			'Parallelized test compilation and I/O, reducing test cycles from 6 hours to 20 minutes',
-			"Integrated testing framework into the team's CI/CD pipeline, used by 30 engineers for daily testing and development",
-		],
-	},
-];
-
-const projects = [
-	{
-		title: 'Paxos-Replicated Shard Key/Value Service',
-		tech: 'Go',
-		href: '/projects/paxos-shard-kv/',
-		points: [
-			'Built a fault-tolerant sharded key/value service using multi-Paxos consensus, supporting shard migration across replica groups while tolerating minority server failures and message loss',
-			'Preserved linearizability during reconfiguration through coordinated shard handoff and duplicate request detection; implemented log compaction and shard rebalancing with minimal data movement',
-		],
-	},
-	{
-		title: 'Network File Server',
-		tech: 'C++20',
-		href: '/projects/network-file-server/',
-		points: [
-			'Built a concurrent, crash-consistent network file server, handling multiple simultaneous clients over TCP sockets via a custom wire protocol with request framing, path resolution, and structured error responses',
-			'Implemented a hierarchical Unix-like file system with per-file ownership enforcement and disk-persisted metadata, using reader-writer locks with hand-over-hand traversal to admit concurrent readers while serializing writes',
-		],
-	},
-];
-
-const skills = [
-	{ label: 'Languages', value: 'C++, C, Python, Go, Java, TypeScript, SQL, Bash' },
-	{
-		label: 'Tools/Libraries',
-		value: 'Linux, Git, Docker, AWS, Kubernetes, POSIX, GDB, Valgrind, perf, Boost',
-	},
-	{
-		label: 'Concepts',
-		value:
-			'Concurrency, Multithreading, Performance Optimization, Low-Latency Systems, Backend, Networking, CI/CD',
-	},
-];
+import { site } from '../data/site';
 ---
 
 <Base
 	title="Resume"
-	description="The full resume of Gjonpjer Kola: education at the University of Michigan, three Williams International internships, teaching EECS 491, and systems projects."
+	description="Gjonpjer Kola's resume, embedded on the page as a PDF and available to download."
 >
 	<header class="page-header">
 		<h1>Resume</h1>
 		<p class="lede">
-			Set natively in the type of this site, with the projects linked through to their
-			write-ups. The PDF version is embedded at the bottom and available to download.
+			My resume as a PDF, embedded below and available to download.
 		</p>
 	</header>
 
 	<p class="button-row resume-actions">
 		<a class="button" href={site.resumePdf} download>Download PDF</a>
-		<a class="button button--ghost" href="#pdf">View the PDF</a>
 	</p>
-
-	<article class="resume">
-		<address class="contact">
-			<a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a>
-			<span aria-hidden="true">&middot;</span>
-			<a href={`mailto:${contact.email}`}>{contact.email}</a>
-			<span aria-hidden="true">&middot;</span>
-			<a href={contact.linkedin.href}>{contact.linkedin.label}</a>
-			<span aria-hidden="true">&middot;</span>
-			<a href={contact.github.href}>{contact.github.label}</a>
-		</address>
-
-		<section class="resume-section">
-			<div class="section-title">
-				<h2>Education</h2>
-			</div>
-			<div class="entry">
-				<div class="entry-head">
-					<h3>University of Michigan, Ann Arbor</h3>
-					<span class="entry-meta">GPA: 3.80 / 4.0</span>
-				</div>
-				<ul class="degrees">
-					<li>
-						<span>Projected Master of Science in Computer Science</span>
-						<span class="entry-meta">Dec. 2027</span>
-					</li>
-					<li>
-						<span>Bachelor of Science in Computer Science</span>
-						<span class="entry-meta">Aug. 2023 – Dec. 2026</span>
-					</li>
-				</ul>
-				<ul class="points">
-					<li class="justified">
-						<strong>Courses:</strong> Operating Systems, Distributed Systems, Embedded Systems,
-						Computer Architecture, Computer Networks, Data Structures &amp; Algorithms, Linux
-						Programming, Logic Design, Probability, Multivariable Calculus
-					</li>
-				</ul>
-			</div>
-		</section>
-
-		<section class="resume-section">
-			<div class="section-title">
-				<h2>Technical Skills</h2>
-			</div>
-			<dl class="skills">
-				{
-					skills.map((group) => (
-						<div class="skill-row">
-							<dt>{group.label}</dt>
-							<dd class="justified">{group.value}</dd>
-						</div>
-					))
-				}
-			</dl>
-		</section>
-
-		<section class="resume-section">
-			<div class="section-title">
-				<h2>Experience</h2>
-			</div>
-			{
-				experience.map((role) => (
-					<div class="entry">
-						<div class="entry-head">
-							<h3>{role.title}</h3>
-							<span class="entry-meta">{role.period}</span>
-						</div>
-						<p class="entry-org">{role.org}</p>
-						<ul class="points">
-							{role.points.map((point) => (
-								<li class="justified">{point}</li>
-							))}
-						</ul>
-					</div>
-				))
-			}
-		</section>
-
-		<section class="resume-section">
-			<div class="section-title">
-				<h2>Projects</h2>
-			</div>
-			{
-				projects.map((project) => (
-					<div class="entry">
-						<div class="entry-head">
-							<h3>
-								<a class="link-quiet" href={project.href}>{project.title}</a>
-							</h3>
-							<span class="entry-meta">{project.tech}</span>
-						</div>
-						<ul class="points">
-							{project.points.map((point) => (
-								<li class="justified">{point}</li>
-							))}
-						</ul>
-						<p class="related">
-							<a href={project.href}>Read the full write-up</a>
-						</p>
-					</div>
-				))
-			}
-		</section>
-	</article>
 
 	<section id="pdf" class="pdf-section">
 		<div class="section-title">
 			<h2>PDF version</h2>
 		</div>
-		<p class="justified pdf-intro">
-			The same document as a PDF. Inline viewing is unreliable on phones, so the download link
+		<p class="copy pdf-intro">
+			The full resume as a PDF. Inline viewing is unreliable on phones, so the download link
 			above is the dependable route on a small screen.
 		</p>
 		<object class="pdf-embed" data={site.resumePdf} type="application/pdf">
 			<div class="pdf-fallback">
 				<p>
-					Your browser will not display the PDF inline. The full resume is written out above,
-					and the file itself is available to download.
+					Your browser will not display the PDF inline. The file itself is available to
+					download.
 				</p>
 				<p class="button-row">
 					<a class="button" href={site.resumePdf} download>Download PDF</a>
@@ -228,43 +45,6 @@ const skills = [
 	.resume-actions {
 		margin-block-end: var(--space-6);
 		max-width: none;
-	}
-
-	.contact {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: var(--space-2) var(--space-3);
-		font-style: normal;
-		font-size: 0.92rem;
-		padding-block-end: var(--space-5);
-		border-block-end: 1px solid var(--rule);
-	}
-
-	.contact span {
-		color: var(--ink-faint);
-	}
-
-	.resume-section {
-		margin-block-start: var(--section-gap);
-	}
-
-	.skill-row {
-		display: grid;
-		grid-template-columns: 10rem 1fr;
-		gap: var(--space-2) var(--space-4);
-	}
-
-	@media (max-width: 34rem) {
-		.skill-row {
-			grid-template-columns: 1fr;
-			gap: var(--space-1);
-		}
-	}
-
-	.skill-row dt {
-		padding-block-start: 0.2rem;
-		margin-block-end: 0;
 	}
 
 	.pdf-intro {
@@ -283,18 +63,5 @@ const skills = [
 		display: grid;
 		gap: var(--space-4);
 		padding: var(--space-6);
-	}
-
-	/* Printing this page should yield the resume, not the website around it.
-	   Chrome and the footer navigation are hidden globally in global.css. */
-	@media print {
-		.resume-actions,
-		.pdf-section {
-			display: none;
-		}
-
-		.resume-section {
-			break-inside: avoid;
-		}
 	}
 </style>

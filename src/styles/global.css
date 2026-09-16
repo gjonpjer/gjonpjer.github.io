@@ -62,6 +62,11 @@
 	/* One value for the gap between major page sections, so vertical rhythm
 	   cannot drift from page to page. */
 	--section-gap: 3.5rem;
+
+	/* Gap between consecutive body paragraphs. The Home intro sets this at
+	   `--space-4`; every other page must use the same token rather than a
+	   local margin. */
+	--copy-gap: var(--space-4);
 }
 
 *,
@@ -164,7 +169,7 @@ li {
 .prose > blockquote,
 .prose > figure,
 .prose > hr {
-	margin-block: 0 var(--space-4);
+	margin-block: 0 var(--copy-gap);
 }
 
 .prose > h2 {
@@ -200,6 +205,13 @@ li {
 		text-align: left;
 		hyphens: none;
 	}
+}
+
+/* Short body copy that is not long-form reading: role summaries, one-line
+   notes. Same type and measure as Home paragraphs, left-aligned. Putting
+   `.justified` on two-line copy opens word-gaps the Home intro never has. */
+.copy {
+	max-width: var(--measure);
 }
 
 .lede {
@@ -326,6 +338,30 @@ hr {
 	margin: 0;
 }
 
+/* Text plus a 14rem plate: Home intro and About hobbies. Prose keeps its
+   36rem measure; the figure track is definite rather than sized from the
+   image. 36rem + 2rem + 14rem fits inside the 60rem page. */
+.with-figure {
+	--figure-width: 14rem;
+	display: grid;
+	grid-template-columns: minmax(0, var(--measure)) var(--figure-width);
+	justify-content: space-between;
+	gap: var(--space-6);
+}
+
+.with-figure > figure {
+	margin: 0;
+	width: 100%;
+	max-width: var(--figure-width);
+}
+
+@media (max-width: 52rem) {
+	.with-figure {
+		grid-template-columns: minmax(0, var(--measure));
+		justify-content: start;
+	}
+}
+
 .eyebrow {
 	display: block;
 	font-family: var(--font-sans);
@@ -390,6 +426,13 @@ hr {
 .entry {
 	display: grid;
 	gap: var(--space-2);
+}
+
+/* Body copy inside an entry uses the same gap as consecutive Home paragraphs.
+   The grid already puts `--space-2` between tracks, so this tops it up to
+   `--copy-gap` rather than stacking a second full gap. */
+.entry .copy {
+	margin-block-start: calc(var(--copy-gap) - var(--space-2));
 }
 
 .entry-head {
