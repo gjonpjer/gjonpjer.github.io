@@ -1,0 +1,169 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Meander from '../../components/ornaments/Meander.astro';
+import PaxosDiagram from '../../components/diagrams/PaxosDiagram.astro';
+import FileServerDiagram from '../../components/diagrams/FileServerDiagram.astro';
+import { getPublishedProjects, projectPath, projectLabel, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+	const projects = await getPublishedProjects();
+	return projects.map((project, index) => ({
+		params: { slug: project.id },
+		props: {
+			project,
+			others: projects.filter((_, i) => i !== index),
+		},
+	}));
+}
+
+interface Props {
+	project: Project;
+	others: Project[];
+}
+
+const { project, others } = Astro.props;
+const { Content } = await render(project);
+
+const diagrams = {
+	paxos: PaxosDiagram,
+	fileserver: FileServerDiagram,
+} as const;
+
+const Diagram = project.data.diagram ? diagrams[project.data.diagram] : null;
+---
+
+<Base title={project.data.title} description={project.data.summary}>
+	<article>
+		<header class="page-header">
+			<span class="eyebrow">{project.data.context}</span>
+			<h1>{project.data.title}</h1>
+			<p class="lede">{project.data.summary}</p>
+		</header>
+
+		<dl class="facts">
+			<div>
+				<dt>Role</dt>
+				<dd>{project.data.role}</dd>
+			</div>
+			<div>
+				<dt>Period</dt>
+				<dd>{project.data.period}</dd>
+			</div>
+			<div class="facts-stack">
+				<dt>Built with</dt>
+				<dd>
+					<ul class="tags">
+						{project.data.stack.map((item) => <li><span class="tag">{item}</span></li>)}
+					</ul>
+				</dd>
+			</div>
+		</dl>
+
+		{
+			project.data.links.length > 0 && (
+				<p class="button-row project-links">
+					{project.data.links.map((link) => (
+						<a class="button button--ghost" href={link.href}>
+							{link.label}
+						</a>
+					))}
+				</p>
+			)
+		}
+
+		{
+			Diagram && (
+				<figure class="figure">
+					<Diagram />
+					{project.data.diagramCaption && <figcaption>{project.data.diagramCaption}</figcaption>}
+				</figure>
+			)
+		}
+
+		<div class="prose">
+			<Content />
+		</div>
+	</article>
+
+	<div class="ornament-divider">
+		<Meander units={12} />
+	</div>
+
+	<nav class="onward" aria-label="Related pages">
+		<div class="onward-col">
+			<h2>Other projects</h2>
+			<ul class="plain">
+				{others.map((other) => <li><a href={projectPath(other)}>{projectLabel(other)}</a></li>)}
+				<li><a href="/projects/">All projects</a></li>
+			</ul>
+		</div>
+		<div class="onward-col">
+			<h2>Context</h2>
+			<ul class="plain">
+				<li><a href="/resume/">This project on my resume</a></li>
+				<li><a href="/experience/">Where I have worked</a></li>
+				<li><a href="/about/">About me</a></li>
+			</ul>
+		</div>
+	</nav>
+</Base>
+
+<style>
+	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-4) var(--space-7);
+		margin: 0 0 var(--space-6);
+		padding-block-end: var(--space-5);
+		border-block-end: 1px solid var(--rule);
+	}
+
+	.facts-stack {
+		flex-basis: 100%;
+	}
+
+	.facts dt {
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--ink-faint);
+		margin-block-end: var(--space-2);
+	}
+
+	.facts dd {
+		margin: 0;
+		font-size: 0.95rem;
+	}
+
+	.project-links {
+		max-width: none;
+		margin-block-end: var(--space-6);
+	}
+
+	.onward {
+		display: grid;
+		gap: var(--space-5) var(--space-6);
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	}
+
+	.onward h2 {
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--ink-faint);
+		margin-block-end: var(--space-3);
+	}
+
+	.onward ul {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.onward li {
+		font-size: 0.95rem;
+	}
+</style>

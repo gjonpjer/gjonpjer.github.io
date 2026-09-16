@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPublishedProjects, projectPath } from '../../lib/projects';
+
+const projects = await getPublishedProjects();
+---
+
+<Base
+	title="Projects"
+	description="Systems Gjonpjer Kola has designed and built, including a Paxos-replicated sharded key/value service and a concurrent network file server."
+>
+	<header class="page-header">
+		<span class="eyebrow">Portfolio</span>
+		<h1>Projects</h1>
+		<p class="lede">
+			Systems work, mostly. Each of these started as a specification with an uncomfortable
+			constraint in it, and the write-ups focus on the decision that resolved the constraint
+			rather than on the feature list.
+		</p>
+	</header>
+
+	<ul class="card-grid">
+		{
+			projects.map((project) => (
+				<li>
+					<article class="card">
+						<p class="card-context">{project.data.context}</p>
+						<h3>
+							<a href={projectPath(project)}>{project.data.title}</a>
+						</h3>
+						<p>{project.data.summary}</p>
+						<ul class="tags">
+							{project.data.stack.map((item) => (
+								<li>
+									<span class="tag">{item}</span>
+								</li>
+							))}
+						</ul>
+						<p class="card-more">
+							<a href={projectPath(project)}>Read the write-up</a>
+						</p>
+					</article>
+				</li>
+			))
+		}
+	</ul>
+
+	<section class="note">
+		<h2>More on the way</h2>
+		<p class="justified">
+			This page is deliberately short. I would rather publish two projects I can defend in
+			depth than pad the list, so new work appears here only once I have something worth
+			saying about how it was built. For the full record of coursework and employment, the
+			<a href="/resume/">resume</a> and <a href="/experience/">experience</a> pages are more
+			complete.
+		</p>
+	</section>
+</Base>
+
+<style>
+	.card-context {
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--terracotta);
+		margin: 0;
+		max-width: none;
+		flex: 0 0 auto;
+	}
+
+	.card-more {
+		flex: 0 0 auto;
+		margin: 0;
+		font-size: 0.9rem;
+		max-width: none;
+	}
+
+	.note {
+		margin-block-start: var(--space-8);
+		padding-block-start: var(--space-5);
+		border-block-start: 1px solid var(--rule);
+	}
+
+	.note h2 {
+		margin-block-end: var(--space-3);
+	}
+</style>

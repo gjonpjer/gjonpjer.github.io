@@ -1,0 +1,314 @@
+---
+import '../styles/global.css';
+import { site, contact, nav } from '../data/site';
+import { getPublishedProjects, projectPath, projectLabel } from '../lib/projects';
+import Meander from '../components/ornaments/Meander.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	/** Set on the home page so the browser tab is just the name. */
+	bareTitle?: boolean;
+}
+
+const { title, description, bareTitle = false } = Astro.props;
+
+const pageTitle = bareTitle ? title : `${title} — ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+
+const projects = await getPublishedProjects();
+
+const here = Astro.url.pathname;
+const isCurrent = (href: string) => here === href;
+const isInSection = (href: string) => href !== '/' && here.startsWith(href);
+
+const personSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: site.name,
+	url: site.url,
+	jobTitle: 'Computer Science & Engineering Student',
+	email: `mailto:${contact.email}`,
+	alumniOf: {
+		'@type': 'CollegeOrUniversity',
+		name: 'University of Michigan',
+	},
+	knowsAbout: [
+		'Distributed Systems',
+		'Operating Systems',
+		'Concurrency',
+		'Low-Latency Systems',
+		'Performance Optimization',
+	],
+	sameAs: [contact.linkedin.href, contact.github.href],
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{pageTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta name="generator" content={Astro.generator} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={description} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+	</head>
+
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+
+		<header class="masthead">
+			<div class="page masthead-inner">
+				<a class="wordmark" href="/">
+					<span class="wordmark-name">{site.name}</span>
+					<span class="wordmark-role">{site.role}</span>
+				</a>
+
+				<nav aria-label="Primary">
+					<ul class="nav-list">
+						{
+							nav.map((item) => (
+								<li>
+									<a
+										href={item.href}
+										class:list={['nav-link', { 'is-section': isInSection(item.href) }]}
+										aria-current={isCurrent(item.href) ? 'page' : undefined}
+									>
+										{item.label}
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</nav>
+			</div>
+			<div class="page">
+				<Meander class="masthead-rule" />
+			</div>
+		</header>
+
+		<main id="main" class="page">
+			<slot />
+		</main>
+
+		<footer class="colophon">
+			<div class="page">
+				<h2 class="visually-hidden">Site directory</h2>
+				<div class="colophon-grid">
+					<nav class="colophon-col" aria-label="All pages">
+						<h3>Pages</h3>
+						<ul class="plain">
+							{
+								nav.map((item) => (
+									<li>
+										<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+											{item.label}
+										</a>
+									</li>
+								))
+							}
+						</ul>
+					</nav>
+
+					<nav class="colophon-col" aria-label="All projects">
+						<h3>Projects</h3>
+						<ul class="plain">
+							{
+								projects.map((project) => (
+									<li>
+										<a
+											href={projectPath(project)}
+											aria-current={isCurrent(projectPath(project)) ? 'page' : undefined}
+										>
+											{projectLabel(project)}
+										</a>
+									</li>
+								))
+							}
+						</ul>
+					</nav>
+
+					<div class="colophon-col">
+						<h3>Elsewhere</h3>
+						<ul class="plain">
+							<li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+							<li><a href={contact.linkedin.href}>LinkedIn</a></li>
+							<li><a href={contact.github.href}>GitHub</a></li>
+							<li><a href={site.resumePdf} download>Resume (PDF)</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<p class="colophon-note small muted">
+					{site.name} &middot; {site.location} &middot; Set in Cinzel, EB Garamond, and Inter.
+				</p>
+			</div>
+		</footer>
+	</body>
+</html>
+
+<style>
+	/* ------------------------------------------------------------ Masthead */
+
+	.masthead {
+		padding-block-start: var(--space-5);
+		background-color: var(--parchment);
+	}
+
+	.masthead-inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--space-4) var(--space-6);
+		padding-block-end: var(--space-4);
+	}
+
+	.wordmark {
+		display: block;
+		text-decoration: none;
+		color: var(--ink);
+	}
+
+	.wordmark-name {
+		display: block;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1.35rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		line-height: 1.1;
+		transition: color 150ms ease;
+	}
+
+	.wordmark:hover .wordmark-name {
+		color: var(--terracotta);
+	}
+
+	.wordmark-role {
+		display: block;
+		margin-block-start: var(--space-2);
+		font-size: 0.78rem;
+		letter-spacing: 0.04em;
+		color: var(--ink-muted);
+	}
+
+	/* Five short items wrap to a second row on narrow screens, which keeps every
+	   page one click away without a disclosure widget or any JavaScript. */
+	.nav-list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--space-2) var(--space-5);
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.nav-list li {
+		max-width: none;
+	}
+
+	.nav-link {
+		display: inline-block;
+		font-size: 0.82rem;
+		font-weight: 500;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		text-decoration: none;
+		color: var(--ink-muted);
+		padding-block-end: 2px;
+		border-block-end: 1px solid transparent;
+		transition: color 150ms ease, border-color 150ms ease;
+	}
+
+	.nav-link:hover {
+		color: var(--terracotta);
+	}
+
+	.nav-link.is-section,
+	.nav-link[aria-current='page'] {
+		color: var(--ink);
+		border-block-end-color: var(--terracotta);
+	}
+
+	.masthead-rule {
+		color: var(--rule-strong);
+		opacity: 0.85;
+	}
+
+	/* ------------------------------------------------------------ Colophon */
+
+	.colophon {
+		flex: 0 0 auto;
+		margin-block-start: var(--space-8);
+		padding-block: var(--space-6) var(--space-6);
+		border-block-start: 1px solid var(--rule);
+		background-color: var(--marble);
+	}
+
+	.colophon-grid {
+		display: grid;
+		gap: var(--space-5) var(--space-6);
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+	}
+
+	.colophon-col h3 {
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--ink-faint);
+		margin-block-end: var(--space-3);
+	}
+
+	.colophon-col ul {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.colophon-col li {
+		max-width: none;
+		font-size: 0.9rem;
+		line-height: 1.4;
+	}
+
+	.colophon-col a {
+		color: var(--ink);
+		text-decoration: none;
+		border-block-end: 1px solid var(--rule-strong);
+		transition: color 150ms ease, border-color 150ms ease;
+	}
+
+	.colophon-col a:hover {
+		color: var(--terracotta);
+		border-block-end-color: var(--terracotta);
+	}
+
+	.colophon-col a[aria-current='page'] {
+		color: var(--terracotta);
+		border-block-end-color: var(--terracotta);
+	}
+
+	.colophon-note {
+		margin-block-start: var(--space-6);
+		padding-block-start: var(--space-4);
+		border-block-start: 1px solid var(--rule);
+		max-width: none;
+	}
+</style>

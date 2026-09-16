@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import ColumnCapital from '../components/ornaments/ColumnCapital.astro';
+import Laurel from '../components/ornaments/Laurel.astro';
+import { site } from '../data/site';
+import { getPublishedProjects, projectPath } from '../lib/projects';
+
+const projects = await getPublishedProjects();
+const featured = projects.filter((project) => project.data.featured);
+---
+
+<Base title={site.name} description={site.description} bareTitle>
+	<section class="hero">
+		<ColumnCapital size={116} class="hero-mark" />
+		<h1>{site.name}</h1>
+		<p class="lede">
+			Computer Science &amp; Engineering at the University of Michigan, working on systems that
+			have to be fast and correct at the same time.
+		</p>
+	</section>
+
+	<section class="intro prose">
+		<p>
+			I am an undergraduate at Michigan finishing a B.S. in Computer Science and continuing
+			straight into a master's in the same field. Alongside coursework I teach
+			<a href="/experience/">EECS 491, Distributed Systems</a>, where I run weekly discussions
+			and office hours for a course of more than two hundred students.
+		</p>
+		<p>
+			Most of what I build lives close to the machine. Over three internships at Williams
+			International I rewrote a simulation thread pool to hold a 50 Hz deadline, split a C
+			driver stack into layers that could be tested independently, and replaced a two-day
+			manual diagnostic process with one that finishes in ten minutes. The
+			<a href="/projects/">projects</a> here are the academic counterpart: a key/value store
+			that stays linearizable while its data migrates between machines, and a file server that
+			admits concurrent readers without ever deadlocking.
+		</p>
+		<p>
+			The thread running through all of it is a preference for designs whose correctness you
+			can argue for rather than test for. A lock ordering that makes deadlock impossible beats
+			a lock ordering that merely has not deadlocked yet.
+		</p>
+	</section>
+
+	<section>
+		<div class="section-title">
+			<h2>Selected work</h2>
+		</div>
+		<ul class="card-grid">
+			{
+				featured.map((project) => (
+					<li>
+						<article class="card">
+							<p class="card-context">{project.data.context}</p>
+							<h3>
+								<a href={projectPath(project)}>{project.data.title}</a>
+							</h3>
+							<p>{project.data.summary}</p>
+							<ul class="tags">
+								{project.data.stack.map((item) => (
+									<li>
+										<span class="tag">{item}</span>
+									</li>
+								))}
+							</ul>
+						</article>
+					</li>
+				))
+			}
+		</ul>
+		<p class="more-link">
+			<a href="/projects/">All projects</a>
+		</p>
+	</section>
+
+	<div class="ornament-divider">
+		<Laurel width={168} />
+	</div>
+
+	<section class="wayfinding">
+		<div class="section-title">
+			<h2>Where to go next</h2>
+		</div>
+		<ul class="wayfinding-list">
+			<li>
+				<h3><a href="/about/">About</a></h3>
+				<p>What I work on, how I got here, and what I do when I am not working.</p>
+			</li>
+			<li>
+				<h3><a href="/experience/">Experience</a></h3>
+				<p>Teaching distributed systems, and three internships in engine simulation and firmware.</p>
+			</li>
+			<li>
+				<h3><a href="/resume/">Resume</a></h3>
+				<p>The full record, on the page and as a PDF.</p>
+			</li>
+		</ul>
+	</section>
+</Base>
+
+<style>
+	.hero {
+		display: grid;
+		justify-items: center;
+		text-align: center;
+		padding-block: var(--space-6) var(--space-7);
+	}
+
+	.hero-mark {
+		color: var(--terracotta);
+		margin-block-end: var(--space-5);
+	}
+
+	.hero h1 {
+		margin-block-end: var(--space-4);
+	}
+
+	.hero .lede {
+		max-width: 34rem;
+		text-align: center;
+	}
+
+	.intro {
+		margin-block-start: var(--space-6);
+		margin-inline: auto;
+	}
+
+	.more-link {
+		margin-block-start: var(--space-5);
+		font-size: 0.9rem;
+	}
+
+	.wayfinding-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: var(--space-5) var(--space-6);
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	}
+
+	.wayfinding-list > li {
+		max-width: none;
+	}
+
+	.wayfinding-list h3 {
+		margin-block-end: var(--space-2);
+	}
+
+	.wayfinding-list p {
+		font-size: 0.92rem;
+		color: var(--ink-muted);
+		max-width: none;
+	}
+</style>

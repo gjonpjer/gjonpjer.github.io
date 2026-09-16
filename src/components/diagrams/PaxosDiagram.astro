@@ -1,0 +1,196 @@
+---
+/**
+ * Sharded key/value service: shard controller above, two independently
+ * replicated groups below, and a direct shard handoff between them.
+ */
+---
+
+<svg
+	class="diagram"
+	viewBox="0 0 800 464"
+	role="img"
+	aria-labelledby="paxos-diagram-title paxos-diagram-desc"
+>
+	<title id="paxos-diagram-title">Architecture of the sharded key/value service</title>
+	<desc id="paxos-diagram-desc">
+		A shard controller publishes numbered configurations to two replica groups. Each group runs
+		its own multi-Paxos replicated log across three replicas and owns half of the shards. Clients
+		query the controller for ownership and send operations to the owning group. Shards move
+		directly between groups during a handoff that carries both the key/value pairs and the
+		duplicate-detection table.
+	</desc>
+
+	<defs>
+		<marker
+			id="paxos-arrow"
+			viewBox="0 0 10 10"
+			refX="9"
+			refY="5"
+			markerWidth="7"
+			markerHeight="7"
+			orient="auto-start-reverse"
+		>
+			<path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead" />
+		</marker>
+		<marker
+			id="paxos-arrow-accent"
+			viewBox="0 0 10 10"
+			refX="9"
+			refY="5"
+			markerWidth="7"
+			markerHeight="7"
+			orient="auto-start-reverse"
+		>
+			<path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead-accent" />
+		</marker>
+	</defs>
+
+	<!-- Shard controller -->
+	<rect class="box" x="250" y="16" width="300" height="92" />
+	<text class="title" x="400" y="45" text-anchor="middle">Shard Controller</text>
+	<text class="caption" x="400" y="68" text-anchor="middle">
+		Replicated; owns membership, never data
+	</text>
+	<text class="mono" x="400" y="90" text-anchor="middle">config N : shard &#8594; group</text>
+
+	<!-- Controller publishes the configuration to both groups -->
+	<path class="flow dashed" d="M 330,108 L 252,188" marker-end="url(#paxos-arrow)" />
+	<path class="flow dashed" d="M 470,108 L 578,188" marker-end="url(#paxos-arrow)" />
+	<text class="caption" x="400" y="154" text-anchor="middle">configuration N</text>
+
+	<!-- Replica group A -->
+	<rect class="box" x="180" y="196" width="280" height="180" />
+	<text class="title" x="320" y="225" text-anchor="middle">Replica Group A</text>
+	<rect class="node" x="200" y="240" width="68" height="40" />
+	<rect class="node" x="286" y="240" width="68" height="40" />
+	<rect class="node" x="372" y="240" width="68" height="40" />
+	<text class="node-label" x="234" y="265" text-anchor="middle">R1</text>
+	<text class="node-label" x="320" y="265" text-anchor="middle">R2</text>
+	<text class="node-label" x="406" y="265" text-anchor="middle">R3</text>
+	<text class="caption" x="320" y="306" text-anchor="middle">multi-Paxos replicated log</text>
+	<rect class="log" x="200" y="316" width="240" height="16" />
+	<path class="log-tick" d="M 240,316 V 332 M 280,316 V 332 M 320,316 V 332 M 360,316 V 332 M 400,316 V 332" />
+	<text class="owns" x="320" y="358" text-anchor="middle">owns shards 0&#8211;4</text>
+
+	<!-- Replica group B -->
+	<rect class="box" x="520" y="196" width="264" height="180" />
+	<text class="title" x="652" y="225" text-anchor="middle">Replica Group B</text>
+	<rect class="node" x="540" y="240" width="64" height="40" />
+	<rect class="node" x="620" y="240" width="64" height="40" />
+	<rect class="node" x="700" y="240" width="64" height="40" />
+	<text class="node-label" x="572" y="265" text-anchor="middle">R1</text>
+	<text class="node-label" x="652" y="265" text-anchor="middle">R2</text>
+	<text class="node-label" x="732" y="265" text-anchor="middle">R3</text>
+	<text class="caption" x="652" y="306" text-anchor="middle">multi-Paxos replicated log</text>
+	<rect class="log" x="540" y="316" width="224" height="16" />
+	<path class="log-tick" d="M 585,316 V 332 M 630,316 V 332 M 675,316 V 332 M 720,316 V 332" />
+	<text class="owns" x="652" y="358" text-anchor="middle">owns shards 5&#8211;9</text>
+
+	<!-- Client -->
+	<rect class="box" x="16" y="244" width="124" height="48" />
+	<text class="node-label" x="78" y="274" text-anchor="middle">Client</text>
+	<text class="caption" x="78" y="312" text-anchor="middle">Get / Put / Append</text>
+	<path class="flow" d="M 140,268 H 174" marker-end="url(#paxos-arrow)" />
+	<path class="flow dashed" d="M 78,244 V 62 H 242" marker-end="url(#paxos-arrow)" />
+	<text class="caption" x="161" y="52" text-anchor="middle">config query</text>
+
+	<!-- Shard handoff -->
+	<path
+		class="flow accent"
+		d="M 320,376 V 416 H 652 V 382"
+		marker-end="url(#paxos-arrow-accent)"
+	/>
+	<text class="accent-label" x="486" y="444" text-anchor="middle">
+		shard handoff: key/value pairs + duplicate-detection table
+	</text>
+</svg>
+
+<style>
+	.diagram {
+		display: block;
+		width: 100%;
+		height: auto;
+		font-family: var(--font-sans);
+	}
+
+	.box {
+		fill: var(--marble);
+		stroke: var(--rule-strong);
+		stroke-width: 1.5;
+	}
+
+	.node {
+		fill: var(--marble-sunk);
+		stroke: var(--rule-strong);
+		stroke-width: 1.25;
+	}
+
+	.log {
+		fill: var(--marble-sunk);
+		stroke: var(--rule-strong);
+		stroke-width: 1.25;
+	}
+
+	.log-tick {
+		stroke: var(--rule-strong);
+		stroke-width: 1;
+	}
+
+	.flow {
+		fill: none;
+		stroke: var(--ink-muted);
+		stroke-width: 1.5;
+	}
+
+	.flow.dashed {
+		stroke-dasharray: 5 4;
+	}
+
+	.flow.accent {
+		stroke: var(--terracotta);
+		stroke-width: 1.75;
+	}
+
+	.arrowhead {
+		fill: var(--ink-muted);
+	}
+
+	.arrowhead-accent {
+		fill: var(--terracotta);
+	}
+
+	.title {
+		fill: var(--ink);
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.node-label {
+		fill: var(--ink);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.caption {
+		fill: var(--ink-muted);
+		font-size: 11.5px;
+	}
+
+	.owns {
+		fill: var(--olive);
+		font-size: 12px;
+		font-weight: 500;
+	}
+
+	.mono {
+		fill: var(--olive);
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+	}
+
+	.accent-label {
+		fill: var(--terracotta);
+		font-size: 12px;
+		font-weight: 500;
+	}
+</style>

@@ -1,0 +1,58 @@
+---
+/**
+ * Ionic column capital, drawn as stroke-only line art.
+ *
+ * The two volutes are shrinking spirals built from successive 180-degree arcs,
+ * each radius 0.62 of the one before it, so the eye converges the way a drawn
+ * volute does rather than snapping shut.
+ */
+
+interface Props {
+	size?: number;
+	class?: string;
+	title?: string;
+}
+
+const { size = 132, class: className = '', title } = Astro.props;
+
+const LEFT_VOLUTE =
+	'M 33,30 A 11,11 0 0 1 11,30 A 6.82,6.82 0 0 1 24.64,30 A 4.23,4.23 0 0 1 16.18,30 ' +
+	'A 2.62,2.62 0 0 1 21.43,30 A 1.63,1.63 0 0 1 18.18,30 A 1.01,1.01 0 0 1 20.19,30';
+
+const RIGHT_VOLUTE =
+	'M 67,30 A 11,11 0 0 0 89,30 A 6.82,6.82 0 0 0 75.36,30 A 4.23,4.23 0 0 0 83.82,30 ' +
+	'A 2.62,2.62 0 0 0 78.57,30 A 1.63,1.63 0 0 0 81.82,30 A 1.01,1.01 0 0 0 79.81,30';
+---
+
+<svg
+	class={`ornament ${className}`.trim()}
+	width={size}
+	height={(size * 68) / 100}
+	viewBox="0 0 100 68"
+	fill="none"
+	stroke="currentColor"
+	stroke-width="2"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	role={title ? 'img' : 'presentation'}
+	aria-hidden={title ? undefined : 'true'}
+>
+	{title && <title>{title}</title>}
+
+	{/* Abacus: the flat slab the entablature rests on */}
+	<rect x="6" y="4" width="88" height="8" />
+
+	{/* Drops from the abacus onto the crown of each volute */}
+	<path d="M22,12 V19 M78,12 V19" />
+
+	<path d={LEFT_VOLUTE} />
+	<path d={RIGHT_VOLUTE} />
+
+	{/* Echinus slung between the volutes */}
+	<path d="M33,30 Q50,43 67,30" />
+
+	{/* Astragal, then the fluted shaft */}
+	<path d="M33,45 H67" />
+	<path d="M36,45 V68 M64,45 V68" />
+	<path d="M43,50 V68 M50,50 V68 M57,50 V68" stroke-width="1.1" opacity="0.55" />
+</svg>

@@ -1,0 +1,73 @@
+---
+/**
+ * Paired laurel sprig. Leaves are placed by sampling a quadratic stem and
+ * rotating each leaf off the curve's tangent, so they fan the way a real
+ * branch does instead of sitting at uniform angles.
+ */
+
+interface Props {
+	width?: number;
+	class?: string;
+}
+
+const { width = 172, class: className = '' } = Astro.props;
+
+type Pt = { x: number; y: number };
+
+const P0: Pt = { x: 82, y: 27 };
+const P1: Pt = { x: 112, y: 18 };
+const P2: Pt = { x: 148, y: 11 };
+
+const at = (t: number): Pt => ({
+	x: (1 - t) ** 2 * P0.x + 2 * (1 - t) * t * P1.x + t ** 2 * P2.x,
+	y: (1 - t) ** 2 * P0.y + 2 * (1 - t) * t * P1.y + t ** 2 * P2.y,
+});
+
+const tangentAt = (t: number): number => {
+	const dx = 2 * (1 - t) * (P1.x - P0.x) + 2 * t * (P2.x - P1.x);
+	const dy = 2 * (1 - t) * (P1.y - P0.y) + 2 * t * (P2.y - P1.y);
+	return Math.atan2(dy, dx);
+};
+
+const leaf = (base: Pt, angle: number, len: number, halfWidth: number): string => {
+	const ux = Math.cos(angle);
+	const uy = Math.sin(angle);
+	const tip = { x: base.x + len * ux, y: base.y + len * uy };
+	const mid = { x: base.x + (len / 2) * ux, y: base.y + (len / 2) * uy };
+	const c1 = { x: mid.x - halfWidth * uy, y: mid.y + halfWidth * ux };
+	const c2 = { x: mid.x + halfWidth * uy, y: mid.y - halfWidth * ux };
+	const n = (v: number) => v.toFixed(2);
+	return (
+		`M ${n(base.x)},${n(base.y)} Q ${n(c1.x)},${n(c1.y)} ${n(tip.x)},${n(tip.y)} ` +
+		`Q ${n(c2.x)},${n(c2.y)} ${n(base.x)},${n(base.y)}`
+	);
+};
+
+const SPREAD = (46 * Math.PI) / 180;
+
+const leaves = [0.08, 0.28, 0.46, 0.64, 0.8, 0.94].map((t, i) => {
+	const base = at(t);
+	const angle = tangentAt(t) + (i % 2 === 0 ? -SPREAD : SPREAD);
+	return leaf(base, angle, 15 - 6 * t, 3.4 - 1.4 * t);
+});
+
+const stem = `M ${P0.x},${P0.y} Q ${P1.x},${P1.y} ${P2.x},${P2.y}`;
+const branch = [stem, ...leaves].join(' ');
+---
+
+<svg
+	class={`ornament ${className}`.trim()}
+	width={width}
+	height={(width * 44) / 172}
+	viewBox="0 0 172 44"
+	fill="none"
+	stroke="currentColor"
+	stroke-width="1.5"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	aria-hidden="true"
+>
+	<path d={branch} />
+	<path d={branch} transform="translate(172, 0) scale(-1, 1)" />
+	<circle cx="86" cy="27" r="1.9" fill="currentColor" stroke="none" />
+</svg>

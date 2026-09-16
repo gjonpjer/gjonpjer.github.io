@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Doric column: the Ionic capital used on the site loses its volutes at 16px,
+       so the favicon carries the simpler, legible form. -->
+  <rect width="32" height="32" fill="#f4efe6"/>
+  <g fill="#9c4a2f">
+    <rect x="3.5" y="5" width="25" height="3.6"/>
+    <rect x="6" y="9.4" width="20" height="2.2"/>
+    <rect x="10" y="13" width="2.6" height="13"/>
+    <rect x="14.7" y="13" width="2.6" height="13"/>
+    <rect x="19.4" y="13" width="2.6" height="13"/>
+    <rect x="6" y="26.6" width="20" height="2.2"/>
+  </g>
+</svg>

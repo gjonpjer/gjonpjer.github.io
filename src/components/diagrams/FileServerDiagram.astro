@@ -1,0 +1,215 @@
+---
+/**
+ * Network file server: a thread per connection, hand-over-hand reader locks
+ * down the path being resolved, and a write lock only on the node changing.
+ */
+---
+
+<svg
+	class="diagram"
+	viewBox="0 0 800 470"
+	role="img"
+	aria-labelledby="fs-diagram-title fs-diagram-desc"
+>
+	<title id="fs-diagram-title">Concurrency model of the network file server</title>
+	<desc id="fs-diagram-desc">
+		Three clients connect over TCP, each served by its own thread. A thread resolving the path
+		slash home slash gjonpjer slash notes holds a reader lock on every directory along the way,
+		acquiring the next before releasing the previous, and takes a writer lock only on the final
+		node it modifies. A sibling directory is untouched and stays unlocked. Below the server,
+		state is written to disk as data blocks first, then the inode, then the directory entry.
+	</desc>
+
+	<defs>
+		<marker
+			id="fs-arrow"
+			viewBox="0 0 10 10"
+			refX="9"
+			refY="5"
+			markerWidth="7"
+			markerHeight="7"
+			orient="auto-start-reverse"
+		>
+			<path d="M 0 0 L 10 5 L 0 10 z" class="arrowhead" />
+		</marker>
+	</defs>
+
+	<!-- Clients -->
+	<text class="caption" x="68" y="54" text-anchor="middle">Clients</text>
+	<rect class="box" x="16" y="70" width="104" height="38" />
+	<rect class="box" x="16" y="128" width="104" height="38" />
+	<rect class="box" x="16" y="186" width="104" height="38" />
+	<text class="node-label" x="68" y="94" text-anchor="middle">Client 1</text>
+	<text class="node-label" x="68" y="152" text-anchor="middle">Client 2</text>
+	<text class="node-label" x="68" y="210" text-anchor="middle">Client 3</text>
+
+	<path class="flow" d="M 124,89 H 204" marker-end="url(#fs-arrow)" />
+	<path class="flow" d="M 124,147 H 204" marker-end="url(#fs-arrow)" />
+	<path class="flow" d="M 124,205 H 204" marker-end="url(#fs-arrow)" />
+	<text class="caption" x="68" y="250" text-anchor="middle">framed TCP</text>
+
+	<!-- Server boundary -->
+	<rect class="shell" x="190" y="24" width="594" height="352" />
+	<text class="title" x="206" y="48">File Server</text>
+
+	<!-- One thread per connection -->
+	<rect class="node" x="212" y="70" width="104" height="38" />
+	<rect class="node" x="212" y="128" width="104" height="38" />
+	<rect class="node" x="212" y="186" width="104" height="38" />
+	<text class="node-label" x="264" y="94" text-anchor="middle">Thread 1</text>
+	<text class="node-label" x="264" y="152" text-anchor="middle">Thread 2</text>
+	<text class="node-label" x="264" y="210" text-anchor="middle">Thread 3</text>
+	<text class="caption" x="264" y="250" text-anchor="middle">one per connection</text>
+
+	<!-- Directory tree -->
+	<path class="edge" d="M 468,110 L 408,146 M 468,110 L 568,146 M 408,178 V 214 M 408,246 V 282" />
+
+	<rect class="node" x="430" y="78" width="76" height="32" />
+	<text class="node-label" x="468" y="99" text-anchor="middle">/</text>
+
+	<rect class="node" x="370" y="146" width="76" height="32" />
+	<text class="node-label" x="408" y="167" text-anchor="middle">home</text>
+
+	<rect class="node dim" x="530" y="146" width="76" height="32" />
+	<text class="node-label dim-text" x="568" y="167" text-anchor="middle">tmp</text>
+
+	<rect class="node" x="370" y="214" width="76" height="32" />
+	<text class="node-label" x="408" y="235" text-anchor="middle">gjonpjer</text>
+
+	<rect class="node target" x="370" y="282" width="76" height="32" />
+	<text class="node-label" x="408" y="303" text-anchor="middle">notes</text>
+
+	<!-- Lock badges -->
+	<circle class="badge" cx="524" cy="94" r="12" />
+	<text class="badge-text" x="524" y="99" text-anchor="middle">R</text>
+	<circle class="badge" cx="464" cy="162" r="12" />
+	<text class="badge-text" x="464" y="167" text-anchor="middle">R</text>
+	<circle class="badge" cx="464" cy="230" r="12" />
+	<text class="badge-text" x="464" y="235" text-anchor="middle">R</text>
+	<circle class="badge badge--write" cx="464" cy="298" r="12" />
+	<text class="badge-text badge-text--write" x="464" y="303" text-anchor="middle">W</text>
+
+	<!-- Thread 2 is the one walking the path -->
+	<path class="flow" d="M 320,147 C 362,140 384,112 424,98" marker-end="url(#fs-arrow)" />
+
+	<text class="caption" x="628" y="204" text-anchor="middle">sibling subtree:</text>
+	<text class="caption" x="628" y="222" text-anchor="middle">no locks, no contention</text>
+
+	<!-- Legend -->
+	<text class="legend" x="212" y="326">
+		R &#8212; reader lock, acquired before the parent is released
+	</text>
+	<text class="legend" x="212" y="348">
+		W &#8212; writer lock, only on the node actually being modified
+	</text>
+
+	<!-- Disk -->
+	<path class="flow" d="M 487,376 V 402" marker-end="url(#fs-arrow)" />
+	<rect class="box" x="190" y="406" width="594" height="56" />
+	<text class="node-label" x="487" y="430" text-anchor="middle">
+		Disk: data blocks &#8594; inode &#8594; directory entry
+	</text>
+	<text class="caption" x="487" y="450" text-anchor="middle">
+		metadata is never reachable before the data it names
+	</text>
+</svg>
+
+<style>
+	.diagram {
+		display: block;
+		width: 100%;
+		height: auto;
+		font-family: var(--font-sans);
+	}
+
+	.box {
+		fill: var(--marble);
+		stroke: var(--rule-strong);
+		stroke-width: 1.5;
+	}
+
+	.shell {
+		fill: none;
+		stroke: var(--rule-strong);
+		stroke-width: 1.5;
+		stroke-dasharray: 6 4;
+	}
+
+	.node {
+		fill: var(--marble-sunk);
+		stroke: var(--rule-strong);
+		stroke-width: 1.25;
+	}
+
+	.node.dim {
+		fill: var(--marble);
+		stroke: var(--rule);
+	}
+
+	.node.target {
+		stroke: var(--terracotta);
+		stroke-width: 1.75;
+	}
+
+	.edge {
+		fill: none;
+		stroke: var(--rule-strong);
+		stroke-width: 1.25;
+	}
+
+	.flow {
+		fill: none;
+		stroke: var(--ink-muted);
+		stroke-width: 1.5;
+	}
+
+	.arrowhead {
+		fill: var(--ink-muted);
+	}
+
+	.badge {
+		fill: var(--marble);
+		stroke: var(--olive);
+		stroke-width: 1.5;
+	}
+
+	.badge--write {
+		stroke: var(--terracotta);
+	}
+
+	.badge-text {
+		fill: var(--olive);
+		font-size: 12px;
+		font-weight: 600;
+	}
+
+	.badge-text--write {
+		fill: var(--terracotta);
+	}
+
+	.title {
+		fill: var(--ink);
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.node-label {
+		fill: var(--ink);
+		font-size: 13px;
+		font-weight: 500;
+	}
+
+	.node-label.dim-text {
+		fill: var(--ink-faint);
+	}
+
+	.caption {
+		fill: var(--ink-muted);
+		font-size: 11.5px;
+	}
+
+	.legend {
+		fill: var(--ink-muted);
+		font-size: 11.5px;
+	}
+</style>

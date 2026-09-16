@@ -1,0 +1,278 @@
+---
+import Base from '../layouts/Base.astro';
+import Meander from '../components/ornaments/Meander.astro';
+
+const roles = [
+	{
+		org: 'University of Michigan',
+		title: 'Instructional Assistant — EECS 491: Distributed Systems',
+		period: 'Aug. 2026 – Present',
+		points: [
+			'Lead weekly discussion sections and office hours, supporting over 240 students through the distributed systems curriculum.',
+			'Teach replicated state machines, primary-backup replication, consistency models, sharding, and scalability.',
+		],
+		related: {
+			href: '/projects/paxos-shard-kv/',
+			label: 'The sharded key/value service I built for this course',
+		},
+	},
+	{
+		org: 'Williams International',
+		title: 'Software Engineer Intern — Engine Simulation Design',
+		period: 'June 2026 – Aug. 2026',
+		points: [
+			"Increased a Linux simulation thread pool library's throughput fivefold so the simulation could hold its 50 Hz cycle deadlines.",
+			'Split C driver stacks into hardware abstraction, middleware, and application layers, reducing coupling and cutting simulation latency by 65%.',
+			'Standardized simulator-driver APIs for reuse across engine models, eliminating roughly six months of custom integration work.',
+		],
+	},
+	{
+		org: 'Williams International',
+		title: 'Software Engineer Intern — Commercial Firmware',
+		period: 'May 2026 – June 2026',
+		points: [
+			'Built a config-driven Python parser that processes thousands of memory dumps weekly across more than ten firmware versions.',
+			'Automated memory-dump diagnostics for 50+ engineers, cutting analysis time from two days to ten minutes.',
+			'Developed an LLM-assisted pipeline converting firmware memory-layout spreadsheets into JSON configurations, so new firmware versions need no code changes.',
+		],
+	},
+	{
+		org: 'Williams International',
+		title: 'Software Engineer Intern — Power Generation Systems',
+		period: 'May 2025 – Aug. 2025',
+		points: [
+			'Created a Dockerized Python software-in-the-loop testing framework supporting both targeted local runs and scheduled full-system validation.',
+			'Parallelized test compilation and I/O, reducing test cycles from six hours to twenty minutes.',
+			"Integrated the framework into the team's CI/CD pipeline, where 30 engineers use it for daily testing and development.",
+		],
+	},
+];
+
+const skills = [
+	{
+		label: 'Languages',
+		items: ['C++', 'C', 'Python', 'Go', 'Java', 'TypeScript', 'SQL', 'Bash'],
+	},
+	{
+		label: 'Tools & Libraries',
+		items: ['Linux', 'Git', 'Docker', 'AWS', 'Kubernetes', 'POSIX', 'GDB', 'Valgrind', 'perf', 'Boost'],
+	},
+	{
+		label: 'Concepts',
+		items: [
+			'Concurrency',
+			'Multithreading',
+			'Performance Optimization',
+			'Low-Latency Systems',
+			'Backend',
+			'Networking',
+			'CI/CD',
+		],
+	},
+];
+---
+
+<Base
+	title="Experience"
+	description="Gjonpjer Kola teaches EECS 491 Distributed Systems at the University of Michigan and has completed three software engineering internships at Williams International."
+>
+	<header class="page-header">
+		<span class="eyebrow">Experience</span>
+		<h1>Experience</h1>
+		<p class="lede">
+			Teaching distributed systems at Michigan, and three internships at Williams International
+			spanning engine simulation, commercial firmware, and power generation.
+		</p>
+	</header>
+
+	<section>
+		<div class="section-title">
+			<h2>Roles</h2>
+		</div>
+
+		<ol class="entry-list">
+			{
+				roles.map((role) => (
+					<li>
+						<article class="entry">
+							<div class="entry-head">
+								<h3>{role.title}</h3>
+								<span class="entry-meta">{role.period}</span>
+							</div>
+							<p class="entry-org">{role.org}</p>
+							<ul class="points">
+								{role.points.map((point) => (
+									<li class="justified">{point}</li>
+								))}
+							</ul>
+							{role.related && (
+								<p class="related">
+									<a href={role.related.href}>{role.related.label}</a>
+								</p>
+							)}
+						</article>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<div class="ornament-divider">
+		<Meander units={12} />
+	</div>
+
+	<section>
+		<div class="section-title">
+			<h2>Education</h2>
+		</div>
+		<article class="entry">
+			<div class="entry-head">
+				<h3>University of Michigan, Ann Arbor</h3>
+				<span class="entry-meta">GPA 3.80 / 4.00</span>
+			</div>
+			<ul class="degrees">
+				<li>
+					<span>Master of Science, Computer Science <em>(projected)</em></span>
+					<span class="entry-meta">May 2028</span>
+				</li>
+				<li>
+					<span>Bachelor of Science, Computer Science</span>
+					<span class="entry-meta">Aug. 2023 – May 2027</span>
+				</li>
+			</ul>
+			<p class="coursework justified">
+				<strong>Coursework:</strong> Operating Systems, Distributed Systems, Embedded Systems,
+				Computer Architecture, Computer Networks, Data Structures &amp; Algorithms, Linux
+				Programming, Logic Design, Probability, Multivariable Calculus.
+			</p>
+		</article>
+	</section>
+
+	<section>
+		<div class="section-title">
+			<h2>Technical skills</h2>
+		</div>
+		<dl class="skills">
+			{
+				skills.map((group) => (
+					<div>
+						<dt>{group.label}</dt>
+						<dd>
+							<ul class="tags">
+								{group.items.map((item) => (
+									<li>
+										<span class="tag">{item}</span>
+									</li>
+								))}
+							</ul>
+						</dd>
+					</div>
+				))
+			}
+		</dl>
+	</section>
+
+	<nav class="onward" aria-label="Related pages">
+		<h2>Read on</h2>
+		<ul class="plain">
+			<li><a href="/projects/">Projects</a></li>
+			<li><a href="/resume/">Resume</a></li>
+			<li><a href="/about/">About</a></li>
+		</ul>
+	</nav>
+</Base>
+
+<style>
+	.entry-list {
+		counter-reset: none;
+		list-style: none;
+		padding: 0;
+	}
+
+	.points {
+		margin: var(--space-2) 0 0;
+		padding-left: 1.15rem;
+	}
+
+	.points li {
+		margin-block-end: var(--space-2);
+	}
+
+	.points li::marker {
+		color: var(--terracotta);
+	}
+
+	.related {
+		margin-block-start: var(--space-2);
+		font-size: 0.9rem;
+	}
+
+	.degrees {
+		list-style: none;
+		padding: 0;
+		margin: var(--space-2) 0 0;
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.degrees li {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: var(--space-2) var(--space-4);
+		max-width: none;
+		padding-block-end: var(--space-2);
+		border-block-end: 1px solid var(--rule);
+	}
+
+	.coursework {
+		margin-block-start: var(--space-4);
+		font-size: 0.95rem;
+	}
+
+	.skills {
+		display: grid;
+		gap: var(--space-5);
+		margin: 0;
+	}
+
+	.skills dt {
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--ink-faint);
+		margin-block-end: var(--space-3);
+	}
+
+	.skills dd {
+		margin: 0;
+	}
+
+	.onward {
+		margin-block-start: var(--space-8);
+		padding-block-start: var(--space-5);
+		border-block-start: 1px solid var(--rule);
+	}
+
+	.onward h2 {
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--ink-faint);
+		margin-block-end: var(--space-3);
+	}
+
+	.onward ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-5);
+	}
+
+	.onward li {
+		font-size: 0.95rem;
+	}
+</style>
