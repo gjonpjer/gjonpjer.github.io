@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Meander from '../../components/ornaments/Meander.astro';
+import Onward from '../../components/Onward.astro';
 import PaxosDiagram from '../../components/diagrams/PaxosDiagram.astro';
 import FileServerDiagram from '../../components/diagrams/FileServerDiagram.astro';
 import { getPublishedProjects, projectPath, projectLabel, type Project } from '../../lib/projects';
@@ -86,27 +86,28 @@ const Diagram = project.data.diagram ? diagrams[project.data.diagram] : null;
 		</div>
 	</article>
 
-	<div class="ornament-divider">
-		<Meander units={12} />
-	</div>
-
-	<nav class="onward" aria-label="Related pages">
-		<div class="onward-col">
-			<h2>Other projects</h2>
-			<ul class="plain">
-				{others.map((other) => <li><a href={projectPath(other)}>{projectLabel(other)}</a></li>)}
-				<li><a href="/projects/">All projects</a></li>
-			</ul>
-		</div>
-		<div class="onward-col">
-			<h2>Context</h2>
-			<ul class="plain">
-				<li><a href="/resume/">This project on my resume</a></li>
-				<li><a href="/experience/">Where I have worked</a></li>
-				<li><a href="/about/">About me</a></li>
-			</ul>
-		</div>
-	</nav>
+	<Onward
+		columns={[
+			{
+				heading: 'Other projects',
+				links: [
+					...others.map((other) => ({
+						href: projectPath(other),
+						label: projectLabel(other),
+					})),
+					{ href: '/projects/', label: 'All projects' },
+				],
+			},
+			{
+				heading: 'Context',
+				links: [
+					{ href: '/resume/', label: 'This project on my resume' },
+					{ href: '/experience/', label: 'Where I have worked' },
+					{ href: '/about/', label: 'About me' },
+				],
+			},
+		]}
+	/>
 </Base>
 
 <style>
@@ -140,30 +141,5 @@ const Diagram = project.data.diagram ? diagrams[project.data.diagram] : null;
 	.project-links {
 		max-width: none;
 		margin-block-end: var(--space-6);
-	}
-
-	.onward {
-		display: grid;
-		gap: var(--space-5) var(--space-6);
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-	}
-
-	.onward h2 {
-		font-family: var(--font-sans);
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
-		margin-block-end: var(--space-3);
-	}
-
-	.onward ul {
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.onward li {
-		font-size: 0.95rem;
 	}
 </style>

@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import { site, contact, nav } from '../data/site';
 import { getPublishedProjects, projectPath, projectLabel } from '../lib/projects';
-import Meander from '../components/ornaments/Meander.astro';
 
 interface Props {
 	title: string;
@@ -96,9 +95,6 @@ const personSchema = {
 					</ul>
 				</nav>
 			</div>
-			<div class="page">
-				<Meander class="masthead-rule" />
-			</div>
 		</header>
 
 		<main id="main" class="page">
@@ -154,7 +150,7 @@ const personSchema = {
 				</div>
 
 				<p class="colophon-note small muted">
-					{site.name} &middot; {site.location} &middot; Set in Cinzel, EB Garamond, and Inter.
+					{site.name} &middot; {site.location}
 				</p>
 			</div>
 		</footer>
@@ -176,6 +172,7 @@ const personSchema = {
 		justify-content: space-between;
 		gap: var(--space-4) var(--space-6);
 		padding-block-end: var(--space-4);
+		border-block-end: 1px solid var(--rule);
 	}
 
 	.wordmark {
@@ -246,16 +243,11 @@ const personSchema = {
 		border-block-end-color: var(--terracotta);
 	}
 
-	.masthead-rule {
-		color: var(--rule-strong);
-		opacity: 0.85;
-	}
-
 	/* ------------------------------------------------------------ Colophon */
 
 	.colophon {
 		flex: 0 0 auto;
-		margin-block-start: var(--space-8);
+		margin-block-start: var(--section-gap);
 		padding-block: var(--space-6) var(--space-6);
 		border-block-start: 1px solid var(--rule);
 		background-color: var(--marble);

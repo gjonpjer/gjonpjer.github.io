@@ -9,7 +9,7 @@ export const site = {
 	name: 'Gjonpjer Kola',
 	initials: 'GK',
 	title: 'Gjonpjer Kola',
-	role: 'Computer Science & Engineering student, University of Michigan',
+	// role: 'Computer Science & Engineering student, University of Michigan',
 	tagline:
 		'Computer Science & Engineering at the University of Michigan, working on low-latency and distributed systems.',
 	description:

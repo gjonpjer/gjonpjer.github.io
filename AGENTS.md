@@ -39,8 +39,17 @@ These came directly from the site owner. Do not relax them.
    elements. Nothing scroll-triggered, nothing that moves on load.
    `prefers-reduced-motion` is already honored globally.
 5. **Ornament, not photography.** There is no portrait of the owner on the site by
-   choice. Visual interest comes from hand-authored SVG: an Ionic column capital, a
-   Greek key meander, a laurel sprig, and the two architecture diagrams.
+   choice, and ornament is used very sparingly. The site currently renders exactly
+   one decorative mark — a laurel sprig dividing two sections of the home page — plus
+   the two architecture diagrams, which are explanatory rather than decorative.
+   Separation everywhere else is a hairline rule.
+
+   Two ornaments have been pulled back. A **Greek key meander** ran under the masthead
+   and between sections; repeated across a full-width rule it read as busy and fought
+   the minimalism, so it was deleted. Do not reintroduce it. The **Ionic column
+   capital** (`ornaments/ColumnCapital.astro`) was removed from the home page hero but
+   the component is kept for possible reuse. Before adding any ornament back, assume
+   the answer is no.
 
 ## Design tokens
 
@@ -74,17 +83,67 @@ the 17px body size, and body `line-height` is `1.5`. Both numbers are rubric
 requirements — do not widen the column or open up the leading.
 
 **Justification.** `.prose p`, `.prose li`, and `.justified` are justified with
-`hyphens: auto`. The hyphenation is load-bearing: justified text in a 36rem column
-opens rivers of whitespace without it. Justification is disabled below `26rem`
-viewport width, where there are too few words per line for it to work.
+`hyphens: auto` and `hyphenate-limit-chars: 7 3 3`. Justification is disabled below
+`30rem` viewport width, where there are too few words per line for it to work.
+
+Two rules here are load-bearing and were arrived at by fixing real bugs. Do not
+undo them:
+
+- **Hyphenation is mandatory with justification.** A 36rem justified column opens
+  visible rivers of whitespace without it.
+- **Never put `text-wrap: pretty` on justified text.** Chromium's implementation
+  aggressively strips hyphenation, which stretches justified lines into exactly the
+  rivers the hyphenation was added to prevent. `text-wrap: balance` on headings is
+  fine and is already applied.
+
+**What gets justified.** Long-form reading text only: `.prose` bodies, resume and
+experience bullet points, coursework and skills lines. Short UI text stays
+ragged-right — card blurbs, `.lede`, captions, nav, footer, and the wayfinding
+descriptions. At two or three lines there are too few words for justification to do
+anything but open gaps.
+
+**Vertical rhythm.** `--section-gap` (3.5rem) is the single value for the space
+between major sections. It is used by `section + section`, `.onward`,
+`.resume-section`, `.ornament-divider`, and the footer. Use the token rather than a
+raw `--space-*` value so pages cannot drift apart.
+
+An `.ornament-divider` already supplies separation, so `global.css` zeroes the top
+margin of whatever follows one. Without that reset the divider's bottom margin
+stacks with the next element's top margin and opens a dead gap of up to seven rems.
+
+## Shared patterns, and where styles belong
+
+Page-specific CSS lives in that page's `<style>` block. Anything used by more than
+one page lives in `global.css`. This was not true initially and the pages drifted —
+four copies of the same closing navigation with two different layouts, and duplicate
+definitions of `.points`, `.degrees`, `.skills`, `.related`, and `.card-context`.
+If you find yourself pasting a rule into a second page, move it to `global.css`.
+
+Existing shared pieces, all defined once:
+
+- `Onward.astro` — the "read on" block that closes every content page. Pass it
+  columns of links; it filters out the current page automatically. Its styles are in
+  `global.css`, not the component, so page-level spacing rules can reach them.
+- `.section-title` — a section heading with a trailing hairline. **One of only two
+  heading treatments**, used for every major section including the resume's.
+- `.label-heading` — microtype uppercase label over a list. The other of the two.
+- `.entry` / `.entry-head` / `.entry-meta` / `.points` / `.degrees` / `.skills` —
+  the resume and experience entry vocabulary.
+- `.link-quiet` — a link that reads as plain text until hovered, for headings that
+  are also links.
+- `.card` / `.card-context` / `.card-more` — the project card.
+
+Do not introduce a third heading treatment. If a section needs a different emphasis,
+adjust one of the two rather than adding a variant.
 
 ## Structure
 
 ```
 src/
   components/
+    Onward.astro       closing "read on" navigation, used by every content page
     diagrams/          PaxosDiagram.astro, FileServerDiagram.astro
-    ornaments/         ColumnCapital.astro, Meander.astro, Laurel.astro
+    ornaments/         ColumnCapital.astro, Laurel.astro
   content/
     projects/          one markdown file per project; _skeleton-*.md are stubs
   data/site.ts         name, contact details, nav definition
@@ -207,6 +266,27 @@ Keep these true. They are what the site is graded on.
    with a `TODO` comment in the file.
 3. Consider a dark variant. It was deliberately deferred to avoid palette sprawl; if
    added, it must respect the no-gradient and no-blue rules.
+
+## Gotchas
+
+**`compressHTML` is deliberately off** in `astro.config.mjs`. Astro's HTML compressor
+deletes the newline between a text node and an inline element that starts on the next
+source line, so this:
+
+```astro
+<p>
+  Alongside coursework I teach
+  <a href="/experience/">EECS 491, Distributed Systems</a>, where I run ...
+</p>
+```
+
+shipped as `teach<a ...>EECS 491`, rendering "teachEECS 491" and, because the glued
+result is one long unbreakable token, blowing a hole in the justified line. Leaving
+source whitespace intact costs a few bytes and removes a whole category of silent
+bug. Do not turn compression back on.
+
+A guard against regressions is worth keeping in mind: scan `dist/` for a word
+character immediately adjacent to an `<a>`, `<strong>`, `<em>`, or `<code>` tag.
 
 ## Verifying visual work
 

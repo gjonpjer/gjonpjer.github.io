@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Meander from '../components/ornaments/Meander.astro';
+import Onward from '../components/Onward.astro';
 
 const roles = [
 	{
@@ -117,10 +117,6 @@ const skills = [
 		</ol>
 	</section>
 
-	<div class="ornament-divider">
-		<Meander units={12} />
-	</div>
-
 	<section>
 		<div class="section-title">
 			<h2>Education</h2>
@@ -172,58 +168,24 @@ const skills = [
 		</dl>
 	</section>
 
-	<nav class="onward" aria-label="Related pages">
-		<h2>Read on</h2>
-		<ul class="plain">
-			<li><a href="/projects/">Projects</a></li>
-			<li><a href="/resume/">Resume</a></li>
-			<li><a href="/about/">About</a></li>
-		</ul>
-	</nav>
+	<Onward
+		columns={[
+			{
+				heading: 'Read on',
+				links: [
+					{ href: '/projects/', label: 'Projects' },
+					{ href: '/resume/', label: 'Resume' },
+					{ href: '/about/', label: 'About' },
+				],
+			},
+		]}
+	/>
 </Base>
 
 <style>
 	.entry-list {
-		counter-reset: none;
 		list-style: none;
 		padding: 0;
-	}
-
-	.points {
-		margin: var(--space-2) 0 0;
-		padding-left: 1.15rem;
-	}
-
-	.points li {
-		margin-block-end: var(--space-2);
-	}
-
-	.points li::marker {
-		color: var(--terracotta);
-	}
-
-	.related {
-		margin-block-start: var(--space-2);
-		font-size: 0.9rem;
-	}
-
-	.degrees {
-		list-style: none;
-		padding: 0;
-		margin: var(--space-2) 0 0;
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.degrees li {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: var(--space-2) var(--space-4);
-		max-width: none;
-		padding-block-end: var(--space-2);
-		border-block-end: 1px solid var(--rule);
 	}
 
 	.coursework {
@@ -231,48 +193,8 @@ const skills = [
 		font-size: 0.95rem;
 	}
 
-	.skills {
-		display: grid;
-		gap: var(--space-5);
-		margin: 0;
-	}
-
-	.skills dt {
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
-		margin-block-end: var(--space-3);
-	}
-
+	/* Tag rows need no measure cap, unlike the prose definition lists. */
 	.skills dd {
-		margin: 0;
-	}
-
-	.onward {
-		margin-block-start: var(--space-8);
-		padding-block-start: var(--space-5);
-		border-block-start: 1px solid var(--rule);
-	}
-
-	.onward h2 {
-		font-family: var(--font-sans);
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
-		margin-block-end: var(--space-3);
-	}
-
-	.onward ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2) var(--space-5);
-	}
-
-	.onward li {
-		font-size: 0.95rem;
+		max-width: none;
 	}
 </style>

@@ -1,7 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import ColumnCapital from '../components/ornaments/ColumnCapital.astro';
 import Laurel from '../components/ornaments/Laurel.astro';
+import creationOfAdam from '../assets/creation-of-adam.jpg';
 import { site } from '../data/site';
 import { getPublishedProjects, projectPath } from '../lib/projects';
 
@@ -11,35 +12,52 @@ const featured = projects.filter((project) => project.data.featured);
 
 <Base title={site.name} description={site.description} bareTitle>
 	<section class="hero">
-		<ColumnCapital size={116} class="hero-mark" />
-		<h1>{site.name}</h1>
+		{/*
+		  The visible hero is deliberately untitled, but every page needs exactly one
+		  h1 for heading hierarchy and screen-reader navigation. The masthead wordmark
+		  already shows the name, so the h1 carries it without repeating it on screen.
+		*/}
+		<h1 class="visually-hidden">{site.name}</h1>
+
+		<p class="lede">cse at michigan</p>
+
 		<p class="lede">
-			Computer Science &amp; Engineering at the University of Michigan, working on systems that
-			have to be fast and correct at the same time.
+			working on systems that have to be fast and correct at the same time and also
+			other cool stuff in between
 		</p>
 	</section>
 
-	<section class="intro prose">
-		<p>
-			I am an undergraduate at Michigan finishing a B.S. in Computer Science and continuing
-			straight into a master's in the same field. Alongside coursework I teach
-			<a href="/experience/">EECS 491, Distributed Systems</a>, where I run weekly discussions
-			and office hours for a course of more than two hundred students.
-		</p>
-		<p>
-			Most of what I build lives close to the machine. Over three internships at Williams
-			International I rewrote a simulation thread pool to hold a 50 Hz deadline, split a C
-			driver stack into layers that could be tested independently, and replaced a two-day
-			manual diagnostic process with one that finishes in ten minutes. The
-			<a href="/projects/">projects</a> here are the academic counterpart: a key/value store
-			that stays linearizable while its data migrates between machines, and a file server that
-			admits concurrent readers without ever deadlocking.
-		</p>
-		<p>
-			The thread running through all of it is a preference for designs whose correctness you
-			can argue for rather than test for. A lock ordering that makes deadlock impossible beats
-			a lock ordering that merely has not deadlocked yet.
-		</p>
+	<section class="intro">
+		<div class="prose">
+			<p>
+				I am a senior just finishing a BSE in Computer Science and continuing
+				straight into a master's in the same field. Alongside coursework, I am an IA for
+				<a href="/experience/">EECS 491 (Distributed Systems)</a>, where I run weekly discussions
+				and office hours for a course of more than two hundred students.
+			</p>
+			<p>
+				Most of my interests in software are building what lives close to the machine. I find concurrency,
+				low-latency systems, distributed systems, and operating systems all fun to learn and work with. From
+				schoolwork, personal projects, and internships, I built a lot of experience around that
+				field. I find other areas of software very interesting as well, but this is my bread and
+				butter.
+			</p>
+		</div>
+
+		<figure class="intro-figure">
+			<div class="intro-figure-frame">
+				<Image
+					src={creationOfAdam}
+					alt="Detail of Michelangelo's The Creation of Adam on the Sistine Chapel ceiling: the hands of God and Adam reaching toward one another, fingers not quite meeting."
+					widths={[224, 448]}
+					sizes="14rem"
+					loading="eager"
+				/>
+			</div>
+			<figcaption>
+				Michelangelo, <em>The Creation of Adam</em>, Sistine Chapel ceiling, c. 1512.
+			</figcaption>
+		</figure>
 	</section>
 
 	<section>
@@ -106,23 +124,76 @@ const featured = projects.filter((project) => project.data.featured);
 		padding-block: var(--space-6) var(--space-7);
 	}
 
-	.hero-mark {
-		color: var(--terracotta);
-		margin-block-end: var(--space-5);
-	}
-
-	.hero h1 {
-		margin-block-end: var(--space-4);
-	}
-
 	.hero .lede {
 		max-width: 34rem;
 		text-align: center;
 	}
 
+	.hero .lede + .lede {
+		margin-block-start: var(--space-4);
+	}
+
+	/* Prose keeps its 36rem measure and the figure gets a fixed track, so the
+	   image width is definite rather than resolved from intrinsic size. The grid
+	   is centred rather than stretched to keep the pair optically balanced.
+	   36rem + 2rem + 14rem fits inside the 60rem page with room to spare. */
 	.intro {
+		--figure-width: 14rem;
 		margin-block-start: var(--space-6);
-		margin-inline: auto;
+		display: grid;
+		grid-template-columns: minmax(0, var(--measure)) var(--figure-width);
+		/* Text hangs on the page's left edge and the plate on its right, so the
+		   intro lines up with the masthead, the section rules, and the cards. */
+		justify-content: space-between;
+		gap: var(--space-6);
+	}
+
+	/* The source image is a tall 451x800 crop, far taller than two paragraphs of
+	   prose. Rather than centring it and leaving a pocket of dead space beside
+	   the text, the frame stretches to the row height and the image fills it.
+	   The row is sized by the prose, because the absolutely positioned image
+	   contributes no intrinsic height of its own. */
+	.intro-figure {
+		margin: 0;
+		width: 100%;
+		max-width: var(--figure-width);
+		display: flex;
+		flex-direction: column;
+	}
+
+	.intro-figure-frame {
+		position: relative;
+		flex: 1 1 auto;
+		min-height: 11rem;
+		border: 1px solid var(--rule);
+	}
+
+	.intro-figure-frame :global(img) {
+		position: absolute;
+		inset: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		/* Bias the crop toward the hands, which sit just above centre. */
+		object-position: center 45%;
+	}
+
+	.intro-figure figcaption {
+		margin-block-start: var(--space-3);
+		padding-block-start: var(--space-2);
+		border-block-start: 1px solid var(--rule);
+		font-size: 0.78rem;
+		line-height: 1.4;
+		color: var(--ink-muted);
+	}
+
+	/* Below this the two columns no longer fit side by side. */
+	@media (max-width: 52rem) {
+		.intro {
+			grid-template-columns: minmax(0, var(--measure));
+			justify-content: start;
+		}
 	}
 
 	.more-link {

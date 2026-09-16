@@ -1,134 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
-import Laurel from '../components/ornaments/Laurel.astro';
+import Onward from '../components/Onward.astro';
 ---
 
 <Base
 	title="About"
-	description="Gjonpjer Kola is a Computer Science & Engineering student at the University of Michigan who teaches distributed systems and builds low-latency, concurrent systems."
+	description="Gjonpjer Kola is a senior studying CSE at the University of Michigan, Ann Arbor"
 >
 	<header class="page-header">
-		<span class="eyebrow">About</span>
 		<h1>About Me</h1>
 		<p class="lede">
-			I build systems that have to be fast and correct at the same time, and I teach the
-			course that taught me why those two goals fight each other.
+			I'm interested in systems that have to be fast and correct at the same time, and also in
+			software in general.
 		</p>
 	</header>
 
 	<div class="prose">
-		<h2>What I work on</h2>
 		<p>
-			I am a Computer Science &amp; Engineering student at the University of Michigan,
-			finishing a B.S. in Computer Science and continuing directly into a master's. My
-			coursework has leaned deliberately toward the bottom of the stack: operating systems,
-			distributed systems, computer architecture, embedded systems, networks, and Linux
-			programming.
-		</p>
-		<p>
-			That choice was not really about the subject matter. It was about a kind of problem I
-			find genuinely absorbing, where the difficulty is not implementing a feature but proving
-			that some property still holds when everything is happening at once. A file server is
-			easy to write and hard to write such that two clients cannot corrupt each other. A
-			key/value store is easy to replicate and hard to replicate such that a retry during a
-			migration is not silently applied twice. Both of those are
-			<a href="/projects/">projects on this site</a>, and both of them took far longer to
-			reason about than to write.
-		</p>
-
-		<h2>How I work</h2>
-		<p>
-			I have a strong preference for designs whose correctness you can argue for instead of
-			test for. The clearest example I have is path resolution in my
-			<a href="/projects/network-file-server/">network file server</a>: because every traversal
-			acquires locks from the root downward, no two threads can ever hold locks in opposite
-			orders, and deadlock stops being a bug class you hunt for. It is excluded by the shape of
-			the code. Testing can tell you a system has not failed yet. Structure can tell you why it
-			will not.
-		</p>
-		<p>
-			The corollary I keep relearning is that components should decline rather than guess.
-			Nearly every correctness bug I have chased, in coursework and at work, turned out to be
-			something quietly assuming it knew an answer it had no way to know. A clear "wrong group,
-			ask again" is worth a great deal more than a plausible wrong reply.
-		</p>
-		<p>
-			Performance work has taught me the inverse discipline: measure before you believe
-			anything. At Williams International I cut a test cycle from six hours to twenty minutes
-			and raised a thread pool's throughput fivefold, and in both cases the bottleneck was not
-			where the team assumed it was. Details are on the
-			<a href="/experience/">experience page</a>.
-		</p>
-
-		<h2>Teaching</h2>
-		<p>
-			I am an instructional assistant for EECS 491, Distributed Systems, where I lead weekly
-			discussion sections and office hours for more than two hundred and forty students,
-			covering replicated state machines, primary-backup replication, consistency models,
-			sharding, and scalability.
-		</p>
-		<p>
-			Teaching a topic is a reliable way to find out how well you actually understand it.
-			Explaining why a protocol needs a particular step, to somebody who has correctly noticed
-			that it looks unnecessary, forces a precision that reading the paper never did.
+			Outside of school and programming, I have a couple of hobbies that I enjoy. I'm a big
+			sports person: I like to play basketball, soccer, volleyball, boxing, and more. Other
+			than sports, I'm into chess, reading, playing pool, and poker as well.
 		</p>
 	</div>
 
-	<div class="ornament-divider">
-		<Laurel width={168} />
-	</div>
-
-	<div class="prose">
-		<h2>Away from the terminal</h2>
-		{/*
-		  TODO (Kola): swap the category-level sentences below for specifics when you get a
-		  chance. Which sports, which instrument or which artists, what you have been reading,
-		  what you cook, which games. Concrete details are what keep this section from reading
-		  like everyone else's. Nothing here was invented, so it is safe to publish as-is.
-		*/}
-		<p>
-			Most of my time outside engineering goes to sports, cooking, music, games, and reading.
-			They have more in common with the work than they look like they do: each of them rewards
-			repetition and paying close attention to what changed between one attempt and the next.
-		</p>
-	</div>
-
-	<nav class="onward" aria-label="Related pages">
-		<div class="onward-col">
-			<h2>Read on</h2>
-			<ul class="plain">
-				<li><a href="/experience/">Experience</a></li>
-				<li><a href="/projects/">Projects</a></li>
-				<li><a href="/resume/">Resume</a></li>
-			</ul>
-		</div>
-	</nav>
+	<Onward
+		columns={[
+			{
+				heading: 'Read on',
+				links: [
+					{ href: '/experience/', label: 'Experience' },
+					{ href: '/projects/', label: 'Projects' },
+					{ href: '/resume/', label: 'Resume' },
+				],
+			},
+		]}
+	/>
 </Base>
-
-<style>
-	.onward {
-		margin-block-start: var(--space-8);
-		padding-block-start: var(--space-5);
-		border-block-start: 1px solid var(--rule);
-	}
-
-	.onward h2 {
-		font-family: var(--font-sans);
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-		color: var(--ink-faint);
-		margin-block-end: var(--space-3);
-	}
-
-	.onward ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2) var(--space-5);
-	}
-
-	.onward li {
-		font-size: 0.95rem;
-	}
-</style>

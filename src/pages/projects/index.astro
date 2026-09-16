@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Onward from '../../components/Onward.astro';
 import { getPublishedProjects, projectPath } from '../../lib/projects';
 
 const projects = await getPublishedProjects();
@@ -55,29 +56,24 @@ const projects = await getPublishedProjects();
 			complete.
 		</p>
 	</section>
+
+	<Onward
+		columns={[
+			{
+				heading: 'Read on',
+				links: [
+					{ href: '/experience/', label: 'Experience' },
+					{ href: '/resume/', label: 'Resume' },
+					{ href: '/about/', label: 'About' },
+				],
+			},
+		]}
+	/>
 </Base>
 
 <style>
-	.card-context {
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--terracotta);
-		margin: 0;
-		max-width: none;
-		flex: 0 0 auto;
-	}
-
-	.card-more {
-		flex: 0 0 auto;
-		margin: 0;
-		font-size: 0.9rem;
-		max-width: none;
-	}
-
 	.note {
-		margin-block-start: var(--space-8);
+		margin-block-start: var(--section-gap);
 		padding-block-start: var(--space-5);
 		border-block-start: 1px solid var(--rule);
 	}
