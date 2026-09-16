@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { site, contact, nav } from '../data/site';
-import { getPublishedProjects, projectPath, projectLabel } from '../lib/projects';
 
 interface Props {
 	title: string;
@@ -14,8 +13,6 @@ const { title, description, bareTitle = false } = Astro.props;
 
 const pageTitle = bareTitle ? title : `${title} — ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-
-const projects = await getPublishedProjects();
 
 const here = Astro.url.pathname;
 const isCurrent = (href: string) => here === href;
@@ -113,24 +110,6 @@ const personSchema = {
 									<li>
 										<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
 											{item.label}
-										</a>
-									</li>
-								))
-							}
-						</ul>
-					</nav>
-
-					<nav class="colophon-col" aria-label="All projects">
-						<h3>Projects</h3>
-						<ul class="plain">
-							{
-								projects.map((project) => (
-									<li>
-										<a
-											href={projectPath(project)}
-											aria-current={isCurrent(projectPath(project)) ? 'page' : undefined}
-										>
-											{projectLabel(project)}
 										</a>
 									</li>
 								))
@@ -253,10 +232,12 @@ const personSchema = {
 		background-color: var(--marble);
 	}
 
+	/* The two groups stack, and each one's links run horizontally. With four or
+	   five short items per group, a row reads faster than a column and keeps the
+	   footer shallow. */
 	.colophon-grid {
 		display: grid;
-		gap: var(--space-5) var(--space-6);
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+		gap: var(--space-5);
 	}
 
 	.colophon-col h3 {
@@ -270,8 +251,9 @@ const personSchema = {
 	}
 
 	.colophon-col ul {
-		display: grid;
-		gap: var(--space-2);
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-5);
 	}
 
 	.colophon-col li {

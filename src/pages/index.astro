@@ -69,7 +69,6 @@ const featured = projects.filter((project) => project.data.featured);
 				featured.map((project) => (
 					<li>
 						<article class="card">
-							<p class="card-context">{project.data.context}</p>
 							<h3>
 								<a href={projectPath(project)}>{project.data.title}</a>
 							</h3>
@@ -102,15 +101,15 @@ const featured = projects.filter((project) => project.data.featured);
 		<ul class="wayfinding-list">
 			<li>
 				<h3><a href="/about/">About</a></h3>
-				<p>What I work on, how I got here, and what I do when I am not working.</p>
+				<p>What I work on, how I got here, and what I do when I am not working</p>
 			</li>
 			<li>
 				<h3><a href="/experience/">Experience</a></h3>
-				<p>Teaching distributed systems, and three internships in engine simulation and firmware.</p>
+				<p>Teaching distributed systems, and two software engineering internships</p>
 			</li>
 			<li>
 				<h3><a href="/resume/">Resume</a></h3>
-				<p>The full record, on the page and as a PDF.</p>
+				<p>The full record, on the page and as a PDF</p>
 			</li>
 		</ul>
 	</section>

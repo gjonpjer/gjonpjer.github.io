@@ -103,8 +103,7 @@ descriptions. At two or three lines there are too few words for justification to
 anything but open gaps.
 
 **Vertical rhythm.** `--section-gap` (3.5rem) is the single value for the space
-between major sections. It is used by `section + section`, `.onward`,
-`.resume-section`, `.ornament-divider`, and the footer. Use the token rather than a
+between major sections. It is used by `section + section`, `.resume-section`, `.ornament-divider`, and the footer. Use the token rather than a
 raw `--space-*` value so pages cannot drift apart.
 
 An `.ornament-divider` already supplies separation, so `global.css` zeroes the top
@@ -116,14 +115,11 @@ stacks with the next element's top margin and opens a dead gap of up to seven re
 Page-specific CSS lives in that page's `<style>` block. Anything used by more than
 one page lives in `global.css`. This was not true initially and the pages drifted —
 four copies of the same closing navigation with two different layouts, and duplicate
-definitions of `.points`, `.degrees`, `.skills`, `.related`, and `.card-context`.
+definitions of `.points`, `.degrees`, `.skills`, and `.related`.
 If you find yourself pasting a rule into a second page, move it to `global.css`.
 
 Existing shared pieces, all defined once:
 
-- `Onward.astro` — the "read on" block that closes every content page. Pass it
-  columns of links; it filters out the current page automatically. Its styles are in
-  `global.css`, not the component, so page-level spacing rules can reach them.
 - `.section-title` — a section heading with a trailing hairline. **One of only two
   heading treatments**, used for every major section including the resume's.
 - `.label-heading` — microtype uppercase label over a list. The other of the two.
@@ -131,7 +127,7 @@ Existing shared pieces, all defined once:
   the resume and experience entry vocabulary.
 - `.link-quiet` — a link that reads as plain text until hovered, for headings that
   are also links.
-- `.card` / `.card-context` / `.card-more` — the project card.
+- `.card` / `.card-more` — the project card.
 
 Do not introduce a third heading treatment. If a section needs a different emphasis,
 adjust one of the two rather than adding a variant.
@@ -141,7 +137,6 @@ adjust one of the two rather than adding a variant.
 ```
 src/
   components/
-    Onward.astro       closing "read on" navigation, used by every content page
     diagrams/          PaxosDiagram.astro, FileServerDiagram.astro
     ornaments/         ColumnCapital.astro, Laurel.astro
   content/
@@ -164,23 +159,27 @@ public/
 src/content.config.ts  project collection schema
 ```
 
-### Navigation invariant
+### Navigation
 
-The rubric requires **every page to be reachable from every other page in one click.**
-This is satisfied by two things working together:
+Every **top-level** page is one click from everywhere: the masthead nav and the
+footer in `Base.astro` both carry all five. Add a new top-level page to `nav` in
+[`src/data/site.ts`](src/data/site.ts) and it appears in both automatically.
 
-- the masthead nav in `Base.astro` carries the five top-level pages, and
-- the footer sitemap in `Base.astro` carries every top-level page *plus every
-  individual project page*.
+**Individual project pages are nested, not globally linked.** They are reached
+through the Projects tab and the projects index, which is the hierarchy the
+assignment describes when it says project pages should sit under a Projects page.
+The site owner chose this explicitly.
 
-If you add a top-level page, add it to `nav` in [`src/data/site.ts`](src/data/site.ts)
-and it will appear in both places automatically. Project pages are pulled from the
-content collection, so they appear in the footer with no extra work. **Do not add a
-page that is not reachable from the footer.**
+The tradeoff is deliberate and worth knowing before you "fix" it: reaching a specific
+write-up from About or Experience, or hopping between the two write-ups, takes two
+clicks rather than one. A "read on" block used to close every page and cover that gap;
+it was removed as visual clutter. A footer column listing every project did the same
+job earlier and was also removed. **Do not reintroduce either without asking** — both
+have been deliberately deleted once already.
 
-There is deliberately no mobile disclosure menu. Five short items wrap onto a second
-row on narrow screens, which keeps the one-click invariant true at every width and
-keeps the site at zero client-side JavaScript.
+There is no mobile disclosure menu. Five short items wrap onto a second row on narrow
+screens, which keeps the nav usable at every width and the site at zero client-side
+JavaScript.
 
 ## Adding a project
 
@@ -210,11 +209,20 @@ spend the bulk of the page on the single most interesting design decision. Close
 what transferred to later work. A portfolio entry that reads like an expanded resume
 bullet is not worth publishing.
 
-### Academic integrity
+### Never name the course a project came from
 
-The two current projects are coursework for EECS 482 and EECS 491. They are described
-at the architecture level only. **Never publish source code or link a repository for a
-course project.** Both pages say so explicitly. Keep that.
+Projects on this site do not identify the class they were built for — no course code,
+no course title, not in frontmatter, a heading, a card, or the body text. The point is
+that the work stands as engineering rather than as homework. The schema has no
+`context` field precisely so there is nowhere to put one, and project pages carry a
+generic "Project" eyebrow.
+
+This rule is scoped to projects. Teaching EECS 491 as an instructional assistant is a
+**job**, and it stays named on the home, experience, and resume pages.
+
+Some of this work is coursework, so the academic integrity rule still holds: describe
+architecture and decisions, publish no source, and link no repository. Both current
+write-ups close by saying the source is not public without explaining why.
 
 ## Content sourcing rules
 
@@ -247,7 +255,9 @@ Keep these true. They are what the site is graded on.
 
 - [x] An about page covering professional interests, plus some personal ones
 - [x] A CV/resume built natively in the site rather than only a PDF
-- [x] Every page reachable from every other page in one click
+- [~] Every page reachable from every other page in one click — true for all five
+      top-level pages. Individual project write-ups are nested under Projects and take
+      two clicks from About or Experience. Deliberate; see [Navigation](#navigation).
 - [x] Logical cross-links, e.g. resume project entries link to their write-ups
 - [x] Sans-serif paragraph text
 - [x] Justified text in a narrow column, roughly 10 words per line

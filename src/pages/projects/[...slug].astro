@@ -1,28 +1,23 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Onward from '../../components/Onward.astro';
 import PaxosDiagram from '../../components/diagrams/PaxosDiagram.astro';
 import FileServerDiagram from '../../components/diagrams/FileServerDiagram.astro';
-import { getPublishedProjects, projectPath, projectLabel, type Project } from '../../lib/projects';
+import { getPublishedProjects, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
 	const projects = await getPublishedProjects();
-	return projects.map((project, index) => ({
+	return projects.map((project) => ({
 		params: { slug: project.id },
-		props: {
-			project,
-			others: projects.filter((_, i) => i !== index),
-		},
+		props: { project },
 	}));
 }
 
 interface Props {
 	project: Project;
-	others: Project[];
 }
 
-const { project, others } = Astro.props;
+const { project } = Astro.props;
 const { Content } = await render(project);
 
 const diagrams = {
@@ -36,7 +31,7 @@ const Diagram = project.data.diagram ? diagrams[project.data.diagram] : null;
 <Base title={project.data.title} description={project.data.summary}>
 	<article>
 		<header class="page-header">
-			<span class="eyebrow">{project.data.context}</span>
+			<span class="eyebrow">Project</span>
 			<h1>{project.data.title}</h1>
 			<p class="lede">{project.data.summary}</p>
 		</header>
@@ -86,28 +81,6 @@ const Diagram = project.data.diagram ? diagrams[project.data.diagram] : null;
 		</div>
 	</article>
 
-	<Onward
-		columns={[
-			{
-				heading: 'Other projects',
-				links: [
-					...others.map((other) => ({
-						href: projectPath(other),
-						label: projectLabel(other),
-					})),
-					{ href: '/projects/', label: 'All projects' },
-				],
-			},
-			{
-				heading: 'Context',
-				links: [
-					{ href: '/resume/', label: 'This project on my resume' },
-					{ href: '/experience/', label: 'Where I have worked' },
-					{ href: '/about/', label: 'About me' },
-				],
-			},
-		]}
-	/>
 </Base>
 
 <style>

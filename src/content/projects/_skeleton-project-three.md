@@ -10,8 +10,9 @@ title: Third Project Title
 shortTitle: Third Project
 summary: One or two sentences describing what this is and why it was hard. This text is reused on the projects index, on the home page, and as the page meta description.
 role: Sole author
-context: Where the work happened, e.g. a course, an internship, or a personal project
 period: Term Year
+# Do not add a field naming the course this was built for. Projects on this site
+# never identify the class they came from.
 stack: ['Language', 'Key Library', 'Key Concept']
 
 # Add a diagram by creating src/components/diagrams/<Name>.astro, registering it

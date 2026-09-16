@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Onward from '../components/Onward.astro';
 ---
 
 <Base
@@ -23,16 +22,4 @@ import Onward from '../components/Onward.astro';
 		</p>
 	</div>
 
-	<Onward
-		columns={[
-			{
-				heading: 'Read on',
-				links: [
-					{ href: '/experience/', label: 'Experience' },
-					{ href: '/projects/', label: 'Projects' },
-					{ href: '/resume/', label: 'Resume' },
-				],
-			},
-		]}
-	/>
 </Base>

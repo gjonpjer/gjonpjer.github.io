@@ -3,7 +3,6 @@ title: Paxos-Replicated Sharded Key/Value Service
 shortTitle: Paxos Sharded Key/Value Store
 summary: A fault-tolerant key/value store that splits its keyspace across independently replicated Paxos groups and migrates shards between them without ever breaking linearizability.
 role: Sole author
-context: EECS 491, Distributed Systems
 period: Spring 2026
 stack: ['Go', 'Multi-Paxos', 'RPC', 'Concurrency']
 diagram: paxos
@@ -113,5 +112,5 @@ Returning a clear "wrong group, ask again" is better in every way than guessing,
 almost every correctness bug I hit while building this was a case of some component
 guessing when it should have declined.
 
-This is coursework for EECS 491, so the source is not public. I'm happy to talk through
-the design in detail.
+The source for this one is not public, but I'm happy to talk through the design in
+detail.

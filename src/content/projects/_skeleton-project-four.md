@@ -6,7 +6,6 @@ title: Fourth Project Title
 shortTitle: Fourth Project
 summary: One or two sentences describing what this is and why it was hard.
 role: Sole author
-context: Where the work happened
 period: Term Year
 stack: ['Language', 'Key Library']
 featured: false

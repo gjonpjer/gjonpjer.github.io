@@ -552,17 +552,6 @@ hr {
 	flex: 1 0 auto;
 }
 
-.card-context {
-	font-size: 0.72rem;
-	font-weight: 600;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	color: var(--terracotta);
-	margin: 0;
-	max-width: none;
-	flex: 0 0 auto;
-}
-
 .card-more {
 	flex: 0 0 auto;
 	margin: 0;
@@ -688,7 +677,6 @@ figcaption {
 /* A divider already supplies the separation. Without this, its bottom margin
    stacks with the following element's top margin and opens a dead gap of up to
    seven rems. */
-.ornament-divider + .onward,
 .ornament-divider + section,
 .ornament-divider + .prose > :first-child,
 .ornament-divider + section > :first-child {
@@ -717,28 +705,6 @@ pre {
 pre code {
 	background: none;
 	padding: 0;
-}
-
-/* --------------------------------------------------------------- Onward */
-
-/* Closing "read on" block, rendered by src/components/Onward.astro. */
-.onward {
-	display: grid;
-	gap: var(--space-5) var(--space-6);
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-	margin-block-start: var(--section-gap);
-	padding-block-start: var(--space-5);
-	border-block-start: 1px solid var(--rule);
-}
-
-.onward ul {
-	display: grid;
-	gap: var(--space-2);
-}
-
-.onward li {
-	font-size: 0.95rem;
-	max-width: none;
 }
 
 /* ----------------------------------------------------------------- Utils */
@@ -771,7 +737,6 @@ pre code {
 @media print {
 	.masthead,
 	.colophon,
-	.onward,
 	.ornament-divider,
 	.skip-link {
 		display: none;

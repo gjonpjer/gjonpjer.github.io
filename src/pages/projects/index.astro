@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Onward from '../../components/Onward.astro';
 import { getPublishedProjects, projectPath } from '../../lib/projects';
 
 const projects = await getPublishedProjects();
@@ -11,7 +10,6 @@ const projects = await getPublishedProjects();
 	description="Systems Gjonpjer Kola has designed and built, including a Paxos-replicated sharded key/value service and a concurrent network file server."
 >
 	<header class="page-header">
-		<span class="eyebrow">Portfolio</span>
 		<h1>Projects</h1>
 		<p class="lede">
 			Systems work, mostly. Each of these started as a specification with an uncomfortable
@@ -25,7 +23,6 @@ const projects = await getPublishedProjects();
 			projects.map((project) => (
 				<li>
 					<article class="card">
-						<p class="card-context">{project.data.context}</p>
 						<h3>
 							<a href={projectPath(project)}>{project.data.title}</a>
 						</h3>
@@ -49,26 +46,10 @@ const projects = await getPublishedProjects();
 	<section class="note">
 		<h2>More on the way</h2>
 		<p class="justified">
-			This page is deliberately short. I would rather publish two projects I can defend in
-			depth than pad the list, so new work appears here only once I have something worth
-			saying about how it was built. For the full record of coursework and employment, the
-			<a href="/resume/">resume</a> and <a href="/experience/">experience</a> pages are more
-			complete.
+			This page is a WIP and more projects will be added over time.
 		</p>
 	</section>
 
-	<Onward
-		columns={[
-			{
-				heading: 'Read on',
-				links: [
-					{ href: '/experience/', label: 'Experience' },
-					{ href: '/resume/', label: 'Resume' },
-					{ href: '/about/', label: 'About' },
-				],
-			},
-		]}
-	/>
 </Base>
 
 <style>

@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Onward from '../components/Onward.astro';
 import { site, contact } from '../data/site';
 
 const experience = [
@@ -85,7 +84,6 @@ const skills = [
 	description="The full resume of Gjonpjer Kola: education at the University of Michigan, three Williams International internships, teaching EECS 491, and systems projects."
 >
 	<header class="page-header">
-		<span class="eyebrow">Curriculum Vitae</span>
 		<h1>Resume</h1>
 		<p class="lede">
 			Set natively in the type of this site, with the projects linked through to their
@@ -121,11 +119,11 @@ const skills = [
 				<ul class="degrees">
 					<li>
 						<span>Projected Master of Science in Computer Science</span>
-						<span class="entry-meta">May 2028</span>
+						<span class="entry-meta">Dec. 2027</span>
 					</li>
 					<li>
 						<span>Bachelor of Science in Computer Science</span>
-						<span class="entry-meta">Aug. 2023 – May 2027</span>
+						<span class="entry-meta">Aug. 2023 – Dec. 2026</span>
 					</li>
 				</ul>
 				<ul class="points">
@@ -224,18 +222,6 @@ const skills = [
 		</object>
 	</section>
 
-	<Onward
-		columns={[
-			{
-				heading: 'Read on',
-				links: [
-					{ href: '/projects/', label: 'Projects' },
-					{ href: '/experience/', label: 'Experience' },
-					{ href: '/about/', label: 'About' },
-				],
-			},
-		]}
-	/>
 </Base>
 
 <style>

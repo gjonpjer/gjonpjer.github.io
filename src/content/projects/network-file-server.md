@@ -3,7 +3,6 @@ title: Concurrent Network File Server
 shortTitle: Network File Server
 summary: A multithreaded file server that speaks a custom wire protocol over TCP, enforces Unix-style ownership, and admits concurrent readers through hand-over-hand reader-writer locking while staying crash-consistent on disk.
 role: Sole author
-context: EECS 482, Operating Systems
 period: Fall 2025
 stack: ['C++20', 'POSIX Threads', 'TCP Sockets', 'Concurrency']
 diagram: fileserver
@@ -104,5 +103,4 @@ It also made me much more careful about protocol edges. The bugs that cost me th
 time were not in the locking at all; they were in framing, where a read that returned
 fewer bytes than asked for quietly corrupted every request after it.
 
-This is coursework for EECS 482, so the source is not public. I'm glad to walk through
-the design.
+The source for this one is not public, but I'm glad to walk through the design.

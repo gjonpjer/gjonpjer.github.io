@@ -18,8 +18,10 @@ const projects = defineCollection({
 		summary: z.string(),
 		/** What you personally did, e.g. "Sole author". */
 		role: z.string(),
-		/** Where the work happened, e.g. "EECS 491: Distributed Systems". */
-		context: z.string(),
+		/**
+		 * Note: there is deliberately no `context` field. Projects must not name the
+		 * course they were built for, so the schema gives that nowhere to live.
+		 */
 		/** Human-readable date range. */
 		period: z.string(),
 		/** Languages and tools, rendered as tags. */

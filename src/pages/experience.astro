@@ -1,50 +1,48 @@
 ---
 import Base from '../layouts/Base.astro';
-import Onward from '../components/Onward.astro';
 
-const roles = [
+/**
+ * A role carries either a `summary` paragraph or a list of `points`. The resume
+ * is the place for bullet-by-bullet detail; this page prefers prose where there
+ * is something to say in a sentence.
+ */
+type Role = {
+	org: string;
+	title: string;
+	period: string;
+	summary?: string;
+	points?: string[];
+	related?: { href: string; label: string };
+};
+
+const roles: Role[] = [
 	{
 		org: 'University of Michigan',
 		title: 'Instructional Assistant — EECS 491: Distributed Systems',
 		period: 'Aug. 2026 – Present',
-		points: [
-			'Lead weekly discussion sections and office hours, supporting over 240 students through the distributed systems curriculum.',
-			'Teach replicated state machines, primary-backup replication, consistency models, sharding, and scalability.',
-		],
-		related: {
-			href: '/projects/paxos-shard-kv/',
-			label: 'The sharded key/value service I built for this course',
-		},
+		summary:
+			'Teaching students fundamental distributed systems concepts and helping them with building projects in Go',
 	},
 	{
 		org: 'Williams International',
 		title: 'Software Engineer Intern — Engine Simulation Design',
 		period: 'June 2026 – Aug. 2026',
-		points: [
-			"Increased a Linux simulation thread pool library's throughput fivefold so the simulation could hold its 50 Hz cycle deadlines.",
-			'Split C driver stacks into hardware abstraction, middleware, and application layers, reducing coupling and cutting simulation latency by 65%.',
-			'Standardized simulator-driver APIs for reuse across engine models, eliminating roughly six months of custom integration work.',
-		],
+		summary:
+			'Had another project to work on because I was moving too fast. Worked on an engine simulator for commercial firmware. Got to experience working on low-level C drivers and got my hands dirty with concurrency.',
 	},
 	{
 		org: 'Williams International',
 		title: 'Software Engineer Intern — Commercial Firmware',
 		period: 'May 2026 – June 2026',
-		points: [
-			'Built a config-driven Python parser that processes thousands of memory dumps weekly across more than ten firmware versions.',
-			'Automated memory-dump diagnostics for 50+ engineers, cutting analysis time from two days to ten minutes.',
-			'Developed an LLM-assisted pipeline converting firmware memory-layout spreadsheets into JSON configurations, so new firmware versions need no code changes.',
-		],
+		summary:
+			'Worked on data processing pipelines for memory dumps of firmware to improve analysis of hardware and software issues during commercial flight.',
 	},
 	{
 		org: 'Williams International',
 		title: 'Software Engineer Intern — Power Generation Systems',
 		period: 'May 2025 – Aug. 2025',
-		points: [
-			'Created a Dockerized Python software-in-the-loop testing framework supporting both targeted local runs and scheduled full-system validation.',
-			'Parallelized test compilation and I/O, reducing test cycles from six hours to twenty minutes.',
-			"Integrated the framework into the team's CI/CD pipeline, where 30 engineers use it for daily testing and development.",
-		],
+		summary:
+			'Learnt more on how to build testing frameworks and automating and parallelizing testing, giving me my first look into CI/CD pipelines in software.',
 	},
 ];
 
@@ -77,11 +75,9 @@ const skills = [
 	description="Gjonpjer Kola teaches EECS 491 Distributed Systems at the University of Michigan and has completed three software engineering internships at Williams International."
 >
 	<header class="page-header">
-		<span class="eyebrow">Experience</span>
 		<h1>Experience</h1>
 		<p class="lede">
-			Teaching distributed systems at Michigan, and three internships at Williams International
-			spanning engine simulation, commercial firmware, and power generation.
+			Here's an outline of some experience I've had over the past couple years.
 		</p>
 	</header>
 
@@ -100,11 +96,14 @@ const skills = [
 								<span class="entry-meta">{role.period}</span>
 							</div>
 							<p class="entry-org">{role.org}</p>
-							<ul class="points">
-								{role.points.map((point) => (
-									<li class="justified">{point}</li>
-								))}
-							</ul>
+							{role.summary && <p class="justified role-summary">{role.summary}</p>}
+							{role.points && (
+								<ul class="points">
+									{role.points.map((point) => (
+										<li class="justified">{point}</li>
+									))}
+								</ul>
+							)}
 							{role.related && (
 								<p class="related">
 									<a href={role.related.href}>{role.related.label}</a>
@@ -124,23 +123,17 @@ const skills = [
 		<article class="entry">
 			<div class="entry-head">
 				<h3>University of Michigan, Ann Arbor</h3>
-				<span class="entry-meta">GPA 3.80 / 4.00</span>
 			</div>
 			<ul class="degrees">
 				<li>
 					<span>Master of Science, Computer Science <em>(projected)</em></span>
-					<span class="entry-meta">May 2028</span>
+					<span class="entry-meta">Dec. 2027</span>
 				</li>
 				<li>
 					<span>Bachelor of Science, Computer Science</span>
-					<span class="entry-meta">Aug. 2023 – May 2027</span>
+					<span class="entry-meta">Aug. 2023 – Dec. 2026</span>
 				</li>
 			</ul>
-			<p class="coursework justified">
-				<strong>Coursework:</strong> Operating Systems, Distributed Systems, Embedded Systems,
-				Computer Architecture, Computer Networks, Data Structures &amp; Algorithms, Linux
-				Programming, Logic Design, Probability, Multivariable Calculus.
-			</p>
 		</article>
 	</section>
 
@@ -168,18 +161,6 @@ const skills = [
 		</dl>
 	</section>
 
-	<Onward
-		columns={[
-			{
-				heading: 'Read on',
-				links: [
-					{ href: '/projects/', label: 'Projects' },
-					{ href: '/resume/', label: 'Resume' },
-					{ href: '/about/', label: 'About' },
-				],
-			},
-		]}
-	/>
 </Base>
 
 <style>
@@ -188,9 +169,10 @@ const skills = [
 		padding: 0;
 	}
 
-	.coursework {
-		margin-block-start: var(--space-4);
-		font-size: 0.95rem;
+	/* Matches the top margin `.points` gets, so prose and bullet roles sit on the
+	   same rhythm. */
+	.role-summary {
+		margin-block-start: var(--space-2);
 	}
 
 	/* Tag rows need no measure cap, unlike the prose definition lists. */
