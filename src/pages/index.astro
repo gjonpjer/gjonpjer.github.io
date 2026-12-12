@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Laurel from '../components/ornaments/Laurel.astro';
 import creationOfAdam from '../assets/creation-of-adam.jpg';
+import jordanDunk from '../assets/jordan-dunk.jpg';
 import { site } from '../data/site';
 import { getPublishedProjects, projectPath } from '../lib/projects';
 
@@ -18,29 +19,26 @@ const featured = projects.filter((project) => project.data.featured);
 		  already shows the name, so the h1 carries it without repeating it on screen.
 		*/}
 		<h1 class="visually-hidden">{site.name}</h1>
-
-		<p class="lede">cse at michigan</p>
-
 		<p class="lede">
-			working on systems that have to be fast and correct at the same time and also
-			other cool stuff in between
+			Computer Science &amp; Engineering at the University of Michigan.
 		</p>
 	</section>
 
 	<section class="intro with-figure">
 		<div class="prose">
 			<p>
-				I am a senior just finishing a BSE in Computer Science and continuing
-				straight into a master's in the same field. Alongside coursework, I am an IA for
-				<a href="/experience/">EECS 491 (Distributed Systems)</a>, where I run weekly discussions
+				I am a senior finishing a BSE in Computer Science and continuing into a
+				master's in the same field. I teach as an IA for
+				<a href="/resume/">EECS 491 (Distributed Systems)</a>, running weekly discussions
 				and office hours for a course of more than two hundred students.
 			</p>
 			<p>
-				Most of my interests in software are building what lives close to the machine. I find concurrency,
-				low-latency systems, distributed systems, and operating systems all fun to learn and work with. From
-				schoolwork, personal projects, and internships, I built a lot of experience around that
-				field. I find other areas of software very interesting as well, but this is my bread and
-				butter.
+				My work focuses on software close to the machine: concurrency, low-latency
+				systems, distributed systems, and operating systems. Coursework, personal
+				projects, and internships have centered on that area. Favorite classes so far
+				include operating systems, distributed systems, embedded systems, and computer
+				organization. I am currently studying computer security and plan to take
+				computer architecture during graduate study.
 			</p>
 		</div>
 
@@ -59,6 +57,31 @@ const featured = projects.filter((project) => project.data.featured);
 			</figcaption>
 		</figure>
 	</section>
+
+	<section class="personal with-figure">
+		<div class="prose">
+			<p>
+				Outside of school and programming, I spend most of my free time on sports —
+				basketball, soccer, volleyball, and boxing. Basketball is the favorite; I have
+				played since I was eight. I am currently recovering from an ACL tear and surgery
+				from basketball, so I am on the sidelines for a while. Away from the court I
+				play chess, read, play pool, and play poker.
+			</p>
+		</div>
+
+		<figure class="personal-figure">
+			<Image
+				src={jordanDunk}
+				alt="Michael Jordan in a Chicago Bulls uniform dunking, suspended in the air with the ball in his right hand above the rim."
+				widths={[224, 448, 729]}
+				sizes="14rem"
+			/>
+		</figure>
+	</section>
+
+	<div class="ornament-divider">
+		<Laurel width={168} />
+	</div>
 
 	<section>
 		<div class="section-title">
@@ -89,30 +112,6 @@ const featured = projects.filter((project) => project.data.featured);
 			<a href="/projects/">All projects</a>
 		</p>
 	</section>
-
-	<div class="ornament-divider">
-		<Laurel width={168} />
-	</div>
-
-	<section class="wayfinding">
-		<div class="section-title">
-			<h2>Where to go next</h2>
-		</div>
-		<ul class="wayfinding-list">
-			<li>
-				<h3><a href="/about/">About</a></h3>
-				<p>What I work on, how I got here, and what I do when I am not working</p>
-			</li>
-			<li>
-				<h3><a href="/experience/">Experience</a></h3>
-				<p>Teaching distributed systems, and two software engineering internships</p>
-			</li>
-			<li>
-				<h3><a href="/resume/">Resume</a></h3>
-				<p>The full record, on the page and as a PDF</p>
-			</li>
-		</ul>
-	</section>
 </Base>
 
 <style>
@@ -126,10 +125,6 @@ const featured = projects.filter((project) => project.data.featured);
 	.hero .lede {
 		max-width: 34rem;
 		text-align: center;
-	}
-
-	.hero .lede + .lede {
-		margin-block-start: var(--space-4);
 	}
 
 	.intro {
@@ -173,31 +168,36 @@ const featured = projects.filter((project) => project.data.featured);
 		color: var(--ink-muted);
 	}
 
+	/* Portrait plate from About: keep the dunk's ratio instead of stretching. */
+	.personal {
+		align-items: center;
+		grid-template-columns: minmax(0, 1fr) var(--figure-width);
+	}
+
+	.personal .prose,
+	.personal .prose p {
+		max-width: none;
+	}
+
+	.personal-figure {
+		background-color: var(--marble);
+		padding: var(--space-2);
+		border: 1px solid var(--rule-strong);
+		box-shadow:
+			0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent),
+			0 0.6rem 1.5rem color-mix(in srgb, var(--ink) 12%, transparent);
+	}
+
+	.personal-figure :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--rule);
+		filter: sepia(0.08) contrast(1.04);
+	}
+
 	.more-link {
 		margin-block-start: var(--space-5);
 		font-size: 0.9rem;
-	}
-
-	.wayfinding-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: grid;
-		gap: var(--space-5) var(--space-6);
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-	}
-
-	.wayfinding-list > li {
-		max-width: none;
-	}
-
-	.wayfinding-list h3 {
-		margin-block-end: var(--space-2);
-	}
-
-	.wayfinding-list p {
-		font-size: 0.92rem;
-		color: var(--ink-muted);
-		max-width: none;
 	}
 </style>

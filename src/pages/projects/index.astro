@@ -11,11 +11,6 @@ const projects = await getPublishedProjects();
 >
 	<header class="page-header">
 		<h1>Projects</h1>
-		<p class="lede">
-			Systems work, mostly. Each of these started as a specification with an uncomfortable
-			constraint in it, and the write-ups focus on the decision that resolved the constraint
-			rather than on the feature list.
-		</p>
 	</header>
 
 	<ul class="card-grid">
@@ -34,32 +29,9 @@ const projects = await getPublishedProjects();
 								</li>
 							))}
 						</ul>
-						<p class="card-more">
-							<a href={projectPath(project)}>Read the write-up</a>
-						</p>
 					</article>
 				</li>
 			))
 		}
 	</ul>
-
-	<section class="note">
-		<h2>More on the way</h2>
-		<p class="copy">
-			This page is a WIP and more projects will be added over time.
-		</p>
-	</section>
-
 </Base>
-
-<style>
-	.note {
-		margin-block-start: var(--section-gap);
-		padding-block-start: var(--space-5);
-		border-block-start: 1px solid var(--rule);
-	}
-
-	.note h2 {
-		margin-block-end: var(--space-3);
-	}
-</style>

@@ -42,9 +42,11 @@
 		Helvetica, Arial, sans-serif;
 	--font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
-	/* Measure: ~10-11 words per line at the body size */
+	/* Measure: ~10-11 words per line at the body size.
+	   Page width is kept close to the measure so resume entries can use the
+	   full column (including under dates) without a wide empty gutter. */
 	--measure: 36rem;
-	--page: 60rem;
+	--page: 48rem;
 
 	/* Rhythm */
 	--space-1: 0.25rem;
@@ -338,13 +340,12 @@ hr {
 	margin: 0;
 }
 
-/* Text plus a 14rem plate: Home intro and About hobbies. Prose keeps its
-   36rem measure; the figure track is definite rather than sized from the
-   image. 36rem + 2rem + 14rem fits inside the 60rem page. */
+/* Text plus a 14rem plate: Home intro and personal section. Prose keeps its
+   measure; the figure track is definite rather than sized from the image. */
 .with-figure {
 	--figure-width: 14rem;
 	display: grid;
-	grid-template-columns: minmax(0, var(--measure)) var(--figure-width);
+	grid-template-columns: minmax(0, 1fr) var(--figure-width);
 	justify-content: space-between;
 	gap: var(--space-6);
 }
@@ -355,9 +356,9 @@ hr {
 	max-width: var(--figure-width);
 }
 
-@media (max-width: 52rem) {
+@media (max-width: 44rem) {
 	.with-figure {
-		grid-template-columns: minmax(0, var(--measure));
+		grid-template-columns: minmax(0, 1fr);
 		justify-content: start;
 	}
 }
@@ -433,6 +434,12 @@ hr {
    `--copy-gap` rather than stacking a second full gap. */
 .entry .copy {
 	margin-block-start: calc(var(--copy-gap) - var(--space-2));
+	/* Resume body runs the full column width, including under the dates. */
+	max-width: none;
+}
+
+.entry .points {
+	max-width: none;
 }
 
 .entry-head {
@@ -556,6 +563,7 @@ hr {
 }
 
 .card {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-3);
@@ -581,7 +589,14 @@ hr {
 	transition: color 150ms ease, border-color 150ms ease;
 }
 
-.card h3 a:hover {
+/* Stretch the title link across the card so the whole surface is clickable. */
+.card h3 a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+.card:hover h3 a {
 	color: var(--terracotta);
 	border-block-end-color: var(--terracotta);
 }

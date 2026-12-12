@@ -38,10 +38,9 @@ export type NavItem = {
 	description: string;
 };
 
+/** Three top-level pages: Home (with About), Resume (with Experience), Projects. */
 export const nav: NavItem[] = [
 	{ label: 'Home', href: '/', description: 'Introduction and featured work' },
-	{ label: 'About', href: '/about/', description: 'Background, interests, and how I work' },
-	{ label: 'Experience', href: '/experience/', description: 'Teaching and engineering roles' },
+	{ label: 'Resume', href: '/resume/', description: 'Education, experience, skills, and PDF' },
 	{ label: 'Projects', href: '/projects/', description: 'Systems I have designed and built' },
-	{ label: 'Resume', href: '/resume/', description: 'Full resume, on page and as a PDF' },
 ];

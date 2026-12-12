@@ -100,23 +100,8 @@ const personSchema = {
 
 		<footer class="colophon">
 			<div class="page">
-				<h2 class="visually-hidden">Site directory</h2>
+				<h2 class="visually-hidden">Contact</h2>
 				<div class="colophon-grid">
-					<nav class="colophon-col" aria-label="All pages">
-						<h3>Pages</h3>
-						<ul class="plain">
-							{
-								nav.map((item) => (
-									<li>
-										<a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-											{item.label}
-										</a>
-									</li>
-								))
-							}
-						</ul>
-					</nav>
-
 					<div class="colophon-col">
 						<h3>Elsewhere</h3>
 						<ul class="plain">
@@ -140,6 +125,9 @@ const personSchema = {
 	/* ------------------------------------------------------------ Masthead */
 
 	.masthead {
+		position: sticky;
+		top: 0;
+		z-index: 20;
 		padding-block-start: var(--space-5);
 		background-color: var(--parchment);
 	}
@@ -183,8 +171,8 @@ const personSchema = {
 		color: var(--ink-muted);
 	}
 
-	/* Five short items wrap to a second row on narrow screens, which keeps every
-	   page one click away without a disclosure widget or any JavaScript. */
+	/* Three short items stay on one row at typical widths without a disclosure
+	   widget or any JavaScript. */
 	.nav-list {
 		display: flex;
 		flex-wrap: wrap;

@@ -1,54 +1,209 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+
+/**
+ * A role carries either a `summary` paragraph or a list of `points`.
+ * Prefer concise, traditional resume language over informal narration.
+ */
+type Role = {
+	org: string;
+	title: string;
+	period: string;
+	summary?: string;
+	points?: string[];
+	related?: { href: string; label: string };
+};
+
+const roles: Role[] = [
+	{
+		org: 'University of Michigan',
+		title: 'Instructional Assistant — EECS 491: Distributed Systems',
+		period: 'Aug. 2026 – Present',
+		summary:
+			'Lead weekly discussions and office hours for 200+ students covering distributed systems fundamentals and Go-based project work.',
+	},
+	{
+		org: 'Williams International',
+		title: 'Software Engineer Intern — Engine Simulation Design',
+		period: 'June 2026 – Aug. 2026',
+		summary:
+			'Developed an engine simulator for commercial firmware, including low-level C drivers and concurrent components.',
+	},
+	{
+		org: 'Williams International',
+		title: 'Software Engineer Intern — Commercial Firmware',
+		period: 'May 2026 – June 2026',
+		summary:
+			'Built data-processing pipelines for firmware memory dumps to support post-flight hardware and software analysis.',
+	},
+	{
+		org: 'Williams International',
+		title: 'Software Engineer Intern — Power Generation Systems',
+		period: 'May 2025 – Aug. 2025',
+		summary:
+			'Built and parallelized automated testing frameworks, introducing CI/CD practices for the team.',
+	},
+];
+
+const skills = [
+	{
+		label: 'Languages',
+		items: ['C++', 'C', 'Python', 'Go', 'Java', 'TypeScript', 'SQL', 'Bash'],
+	},
+	{
+		label: 'Tools & Libraries',
+		items: ['Linux', 'Git', 'Docker', 'AWS', 'Kubernetes', 'POSIX', 'GDB', 'Valgrind', 'perf', 'Boost'],
+	},
+	{
+		label: 'Concepts',
+		items: [
+			'Concurrency',
+			'Multithreading',
+			'Performance Optimization',
+			'Low-Latency Systems',
+			'Backend',
+			'Networking',
+			'CI/CD',
+		],
+	},
+];
 ---
 
 <Base
 	title="Resume"
-	description="Gjonpjer Kola's resume, embedded on the page as a PDF and available to download."
+	description="Gjonpjer Kola's resume: education, experience, skills, and a downloadable PDF."
 >
 	<header class="page-header">
-		<h1>Resume</h1>
-		<p class="lede">
-			My resume as a PDF, embedded below and available to download.
-		</p>
+		<div class="resume-heading">
+			<h1>Resume</h1>
+			<p class="button-row resume-actions">
+				<a class="button" href={site.resumePdf} download>Download PDF</a>
+			</p>
+		</div>
 	</header>
 
-	<p class="button-row resume-actions">
-		<a class="button" href={site.resumePdf} download>Download PDF</a>
-	</p>
+	<section>
+		<div class="section-title">
+			<h2>Education</h2>
+		</div>
+		<article class="entry">
+			<div class="entry-head">
+				<h3>University of Michigan, Ann Arbor</h3>
+			</div>
+			<ul class="degrees">
+				<li>
+					<span>Master of Science, Computer Science <em>(projected)</em></span>
+					<span class="entry-meta">Dec. 2027</span>
+				</li>
+				<li>
+					<span>Bachelor of Science, Computer Science</span>
+					<span class="entry-meta">Aug. 2023 – Dec. 2026</span>
+				</li>
+			</ul>
+		</article>
+	</section>
+
+	<section>
+		<div class="section-title">
+			<h2>Experience</h2>
+		</div>
+
+		<ol class="entry-list">
+			{
+				roles.map((role) => (
+					<li>
+						<article class="entry">
+							<div class="entry-head">
+								<h3>{role.title}</h3>
+								<span class="entry-meta">{role.period}</span>
+							</div>
+							<p class="entry-org">{role.org}</p>
+							{role.summary && <p class="copy">{role.summary}</p>}
+							{role.points && (
+								<ul class="points">
+									{role.points.map((point) => (
+										<li class="justified">{point}</li>
+									))}
+								</ul>
+							)}
+							{role.related && (
+								<p class="related">
+									<a href={role.related.href}>{role.related.label}</a>
+								</p>
+							)}
+						</article>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+
+	<section>
+		<div class="section-title">
+			<h2>Technical skills</h2>
+		</div>
+		<dl class="skills">
+			{
+				skills.map((group) => (
+					<div>
+						<dt>{group.label}</dt>
+						<dd>
+							<ul class="tags">
+								{group.items.map((item) => (
+									<li>
+										<span class="tag">{item}</span>
+									</li>
+								))}
+							</ul>
+						</dd>
+					</div>
+				))
+			}
+		</dl>
+	</section>
 
 	<section id="pdf" class="pdf-section">
 		<div class="section-title">
-			<h2>PDF version</h2>
+			<h2>PDF</h2>
 		</div>
-		<p class="copy pdf-intro">
-			The full resume as a PDF. Inline viewing is unreliable on phones, so the download link
-			above is the dependable route on a small screen.
-		</p>
 		<object class="pdf-embed" data={site.resumePdf} type="application/pdf">
 			<div class="pdf-fallback">
 				<p>
-					Your browser will not display the PDF inline. The file itself is available to
-					download.
-				</p>
-				<p class="button-row">
-					<a class="button" href={site.resumePdf} download>Download PDF</a>
+					Your browser will not display the PDF inline.
+					<a href={site.resumePdf} download>Download the PDF</a>
+					instead.
 				</p>
 			</div>
 		</object>
 	</section>
-
 </Base>
 
 <style>
+	.resume-heading {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-4);
+	}
+
+	.resume-heading h1 {
+		margin-block-end: 0;
+	}
+
 	.resume-actions {
-		margin-block-end: var(--space-6);
+		margin: 0;
 		max-width: none;
 	}
 
-	.pdf-intro {
-		margin-block-end: var(--space-5);
+	/* Tag rows need no measure cap. */
+	.skills dd {
+		max-width: none;
+	}
+
+	.pdf-section {
+		margin-block-start: var(--section-gap);
 	}
 
 	.pdf-embed {
